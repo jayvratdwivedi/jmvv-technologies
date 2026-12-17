@@ -13,11 +13,15 @@
   },
   "dependencies": {
     "@digi4care/astro-google-tagmanager": "^2.1.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "date-fns": "^4.4.0",
+    "maath": "^0.10.8",
     "marked": "^18.4.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-icons": "^5.7.0"
+    "react-icons": "^5.7.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@astrojs/mdx": "^8.2.0",
@@ -27,6 +31,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
     "astro": "^7.5.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"

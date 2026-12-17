@@ -4,20 +4,56 @@
 // - GSAP scroll animation: starts tilted/scaled, normalizes on scroll (handled by animations.js)
 ---
 
-<div
-  class="relative w-full max-w-280 mx-auto rounded-4xl overflow-hidden"
-  data-gsap-video-showcase
->
+<div class="relative w-full my-14 sm:my-24 overflow-visible" data-gsap-video-showcase>
+  <!-- Wide outer light bleed (up, down, left, right) -->
   <video
-    class="w-full aspect-video object-cover"
+    class="
+      absolute -inset-12 sm:-inset-20
+      w-[calc(100%+6rem)] sm:w-[calc(100%+10rem)]
+      h-[calc(100%+6rem)] sm:h-[calc(100%+10rem)]
+      object-cover blur-3xl opacity-75 saturate-200 brightness-110
+      -z-10 pointer-events-none select-none
+    "
     autoplay
     muted
     loop
-    width="1000px"
     playsinline
-    preload="metadata"
+    aria-hidden="true"
   >
     <source src="/showcase.mp4" type="video/mp4" />
-    Your browser does not support the video tag.
   </video>
+
+  <!-- Tighter bright inner halo for stronger light intensity -->
+  <video
+    class="
+      hidden sm:block
+      absolute -inset-4 sm:-inset-6
+      w-[calc(100%+2rem)] sm:w-[calc(100%+3rem)]
+      h-[calc(100%+2rem)] sm:h-[calc(100%+3rem)]
+      object-cover blur-2xl opacity-55 saturate-150 brightness-125
+      -z-10 pointer-events-none select-none
+    "
+    autoplay
+    muted
+    loop
+    playsinline
+    aria-hidden="true"
+  >
+    <source src="/showcase.mp4" type="video/mp4" />
+  </video>
+
+  <!-- Main video layer -->
+  <div class="relative w-full rounded-2xl sm:rounded-4xl overflow-hidden shadow-2xl">
+    <video
+      class="w-full aspect-video lg:aspect-auto lg:h-[460px] object-cover object-center"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+    >
+      <source src="/showcase.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </div>
 </div>

@@ -191,6 +191,14 @@
     };
     navMenuBgToggle();
 
+    // Star background (config in public/scripts/starsConfig.js)
+    import("./starsConfig.js").then(({ starsConfig }) => {
+      if (!starsConfig.enabled) return;
+      import("./particleCanvas.js").then(({ sporeCanvas }) => {
+        sporeCanvas(".star-canvas", starsConfig.particleCount);
+      });
+    });
+
     if (header) {
       let lastScrollY = window.scrollY;
       const scrollThreshold = 200;
