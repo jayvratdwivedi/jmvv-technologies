@@ -1,0 +1,43 @@
+---
+import { getListPage } from "@/lib/contentParser.astro";
+import type { TechStackSection } from "@/types";
+
+const techStackEntry = await getListPage("techStackSection", "tech-stack");
+const techStackData: TechStackSection = techStackEntry.data;
+if (!techStackData.enable) return;
+---
+
+<section class="section relative isolate overflow-hidden">
+  <div class="container">
+    <div class="section-container">
+      <div class="section-intro centralize">
+        <h2 class="title hasHighlight" set:html={techStackData.title} />
+        <p class="subtitle">{techStackData.subtitle}</p>
+      </div>
+      <div class="section-content">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="bg-border border border-border rounded-2xl p-8 xl:p-10">
+            <h3 class="text-h5-sm font-bold font-secondary mb-4">Frontend</h3>
+            <p>{techStackData.frontend}</p>
+          </div>
+          <div class="bg-border border border-border rounded-2xl p-8 xl:p-10">
+            <h3 class="text-h5-sm font-bold font-secondary mb-4">Backend</h3>
+            <p>{techStackData.backend}</p>
+          </div>
+          <div class="bg-border border border-border rounded-2xl p-8 xl:p-10">
+            <h3 class="text-h5-sm font-bold font-secondary mb-4">Mobile</h3>
+            <p>{techStackData.mobile}</p>
+          </div>
+          <div class="bg-border border border-border rounded-2xl p-8 xl:p-10">
+            <h3 class="text-h5-sm font-bold font-secondary mb-4">AI & Data</h3>
+            <p>{techStackData.ai_data}</p>
+          </div>
+          <div class="bg-border border border-border rounded-2xl p-8 xl:p-10">
+            <h3 class="text-h5-sm font-bold font-secondary mb-4">Infrastructure & Tools</h3>
+            <p>{techStackData.infrastructure}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

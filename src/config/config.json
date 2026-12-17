@@ -1,0 +1,39 @@
+{
+  "site": {
+    "title": "JMVV Technologies",
+    "base_url": "https://jmvvtechnologies.com",
+    "base_path": "/",
+    "trailing_slash": false,
+    "favicon": "/images/favicon.png",
+    "logo": "/images/logo.svg",
+    "logo_width": "160",
+    "logo_height": "45",
+    "logo_text": "JMVV Technologies"
+  },
+  "settings": {
+    "sticky_header": true
+  },
+  "params": {
+    "contact_form_action": "#",
+    "checklist_form_action": "#",
+    "apply_form_action": "#",
+    "copyright": "Copyright &copy; 2026 <strong><a target=\"_blank\" href=\"https://jmvvtechnologies.com/\">JMVV Technologies</a></strong> All Rights Reserved",
+    "footer_tagline": "We build digital products, software systems, and automated solutions that help businesses move forward.",
+    "footer_email": "contact@jmvvtechnologies.com",
+    "footer_phone": "(+1) 165-320-0102"
+  },
+  "navigation_button": {
+    "enable": true,
+    "label": "Contact Us",
+    "link": "https://jmvvtechnologies.com/contact"
+  },
+  "google_tag_manager": {
+    "enable": false,
+    "gtm_id": "GTM-XXXXXX"
+  },
+  "metadata": {
+    "meta_author": "jmvvtechnologies",
+    "meta_image": "/images/og-image.png",
+    "meta_description": "The all-in-one marketing and sales automation platform"
+  }
+}

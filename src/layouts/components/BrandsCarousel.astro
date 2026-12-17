@@ -1,0 +1,30 @@
+---
+import { getListPage } from "@/lib/contentParser.astro";
+import type { BrandsSection } from "@/types";
+
+const brandsInfo = await getListPage("brandsSection", "brands");
+const brandsData: BrandsSection = brandsInfo.data;
+if (!brandsData.enable) return;
+
+const brandUrls = brandsData.images.map((img) => img.src);
+---
+{
+  brandsData.enable && (
+    <section class="section-sm pt-16 xl:pt-20">
+      <div class="container">
+        <div class="text-center mb-10">
+          <h2 class="title hasHighlight" set:html={brandsData.title} />
+          {brandsData.subtitle && (
+            <p class="text-text-light text-base mt-4" set:html={brandsData.subtitle} />
+          )}
+        </div>
+        <div
+          class="flex gap-10 xl:gap-x-16 flex-wrap justify-center items-center [&>img]:lg:h-8"
+          data-trusted-brands-images={JSON.stringify(brandUrls)}
+        >
+          {/* <!-- Handled by script: main.js updateTrustedPartners() --> */}
+        </div>
+      </div>
+    </section>
+  )
+}
