@@ -2,6 +2,7 @@
 import Base from "@/layouts/Base.astro";
 import Badge from "@/layouts/components/Badge.astro";
 import CallToAction from "@/layouts/components/CallToAction.astro";
+import ComparisonRow from "@/layouts/components/ComparisonRow.astro";
 import Faq from "@/layouts/components/Faq.astro";
 import PricingSection from "@/layouts/components/PricingSection.astro";
 import { getListPage } from "@/lib/contentParser.astro";
@@ -40,6 +41,9 @@ const pricingData: Pricing = pricing.data;
     </div>
     <PricingSection isHome={false} />
   </section>
+
+  <!-- Tool Price Comparison -->
+  <ComparisonRow />
 
   <!-- Comparison Table -->
   {

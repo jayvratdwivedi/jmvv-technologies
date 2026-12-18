@@ -2,19 +2,21 @@
 import DynamicIcon from "@/helpers/DynamicIcon";
 import Base from "@/layouts/Base.astro";
 import BrandsCarousel from "@/layouts/components/BrandsCarousel.astro";
-import BusinessNeeds from "@/layouts/components/BusinessNeeds.astro";
 import CallToAction from "@/layouts/components/CallToAction.astro";
-import ComparisonRow from "@/layouts/components/ComparisonRow.astro";
 import Faq from "@/layouts/components/Faq.astro";
+import Features from "@/partials/Features.astro";
 import GradientBlob from "@/layouts/components/GradientBlob.astro";
 import ImageMod from "@/layouts/components/ImageMod.astro";
 import ShowcaseCard from "@/layouts/components/ShowcaseCard.astro";
 import { getListPage } from "@/lib/contentParser.astro";
 import { markdownify } from "@/lib/utils/textConverter";
-import type { Features } from "@/types";
+import type { Features, Homepage } from "@/types";
 
 const features = await getListPage("features", "-index");
 const featuresData: Features = features.data;
+const homepageData: Homepage = (
+  await getListPage("homepage", "-index")
+).data;
 ---
 
 <Base {...featuresData}>
@@ -51,7 +53,7 @@ const featuresData: Features = features.data;
         <div class="col-12">
           <ImageMod
             src={featuresData.banner.image}
-            alt="Automark Dashboard"
+            alt="JMVV Dashboard"
             class="w-full"
           />
         </div>
@@ -69,6 +71,9 @@ const featuresData: Features = features.data;
 
   <!-- Trusted Partners -->
   <BrandsCarousel />
+
+  <!-- Feature Grid -->
+  {homepageData.our_features.enable && <Features our_features={homepageData.our_features} />}
 
   <!-- Smart Platform Cards -->
   {
@@ -157,12 +162,6 @@ const featuresData: Features = features.data;
         </section>
       ))
   }
-
-  <!-- Business Needs -->
-  <BusinessNeeds />
-
-  <!-- Comparison -->
-  <ComparisonRow />
 
   <!-- FAQ -->
   <Faq />

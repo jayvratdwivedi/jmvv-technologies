@@ -1,0 +1,22 @@
+---
+import Base from "@/layouts/Base.astro";
+import BusinessNeeds from "@/layouts/components/BusinessNeeds.astro";
+import CallToAction from "@/layouts/components/CallToAction.astro";
+import Faq from "@/layouts/components/Faq.astro";
+import PageHeader from "@/layouts/components/PageHeader.astro";
+import UseCasesSection from "@/layouts/components/UseCasesSection.astro";
+---
+
+<Base
+  title="Solutions"
+  description="Solutions JMVV Technologies builds for growing businesses, mapped to real operational needs."
+>
+  <PageHeader
+    title="Our Solutions"
+    subtitle="What we build, who it serves, and the business needs it answers."
+  />
+  <UseCasesSection />
+  <BusinessNeeds />
+  <Faq />
+  <CallToAction />
+</Base>

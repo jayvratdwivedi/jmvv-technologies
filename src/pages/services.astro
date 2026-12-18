@@ -1,0 +1,24 @@
+---
+import Base from "@/layouts/Base.astro";
+import CallToAction from "@/layouts/components/CallToAction.astro";
+import Faq from "@/layouts/components/Faq.astro";
+import PageHeader from "@/layouts/components/PageHeader.astro";
+import ServicesSection from "@/layouts/components/ServicesSection.astro";
+import TechStackSection from "@/layouts/components/TechStackSection.astro";
+import WhyUsSection from "@/layouts/components/WhyUsSection.astro";
+---
+
+<Base
+  title="Services"
+  description="Web development, enterprise software, mobile apps, AI, bots, and consulting — built by JMVV Technologies."
+>
+  <PageHeader
+    title="Our Services"
+    subtitle="Focused engineering capabilities for your project — from custom web platforms to AI-powered automation."
+  />
+  <ServicesSection />
+  <WhyUsSection />
+  <TechStackSection />
+  <Faq />
+  <CallToAction />
+</Base>
