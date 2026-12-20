@@ -120,7 +120,7 @@ single_testimonial:
   testimonial:
     quote: "They completely transformed how we operate. Instead of juggling disconnected tools, we now have a custom-built ERP and mobile app tailored exactly to our team's workflow."
     avatar: "/images/avatar.png"
-    name: "[Client Name]"
+    name: "Markus"
     company: "Operations Director, Logistics Co."
 
 growth_process:
