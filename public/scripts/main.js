@@ -117,11 +117,6 @@
       el.style.display = isStarred === "true" ? "block" : "none";
     });
 
-    // Testimonial Videos: autoplay muted inline (playsinline + muted satisfies iOS autoplay)
-    document.querySelectorAll("[data-testimonial-video] video").forEach((video) => {
-      video.play().catch(() => {});
-    });
-
     // Header reveal/hide on scroll direction
     const header = document.querySelector(".header");
     const navToggle = document.getElementById("nav-toggle");

@@ -491,7 +491,7 @@ const testimonialSectionCollection = defineCollection({
         designation: z.string(),
         poster: z.string(),
         content: z.string(),
-        video: z.string().optional(),
+        object_position: z.string().optional(),
       }),
     ),
   }),

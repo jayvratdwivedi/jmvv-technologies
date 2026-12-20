@@ -1,32 +1,30 @@
 ---
+import ImageMod from "@/layouts/components/ImageMod.astro";
+
 interface Props {
   poster: string;
   content?: string;
   name?: string;
   designation?: string;
-  video?: string;
+  objectPosition?: string;
 }
-const { poster, content, name, designation, video } = Astro.props;
+const {
+  poster,
+  content,
+  name,
+  designation,
+  objectPosition = "50% 0%",
+} = Astro.props;
 ---
 
-<div class="border-b border-white/10 py-8 md:px-6 md:border-r xl:nth-[3n]:border-r-0 md:max-xl:even:border-r-0 first:md:pl-0 flex flex-col justify-between">
-  <div
-    data-testimonial-video
-    class="relative w-full rounded-2xl border border-white/10 overflow-hidden bg-dark"
-  >
-    <video
+<div class="border-b border-white/10 py-8 md:px-6 md:border-r xl:nth-[3n]:border-r-0 md:max-xl:even:border-r-0 flex flex-col justify-between">
+  <div class="relative w-full rounded-2xl border border-white/10 overflow-hidden bg-dark">
+    <ImageMod
+      src={poster}
+      alt={name ?? "Client testimonial"}
       class="w-full aspect-video object-cover"
-      width="1000px"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="metadata"
-      poster={poster}
-    >
-      <source src={video} type="video/mp4" />
-      Your browser does not support the video tag.
-    </video>
+      style={`object-position: ${objectPosition};`}
+    />
   </div>
   <div class="pt-6 flex flex-col flex-1 justify-between">
     <p class="text-base leading-relaxed text-white/80">
