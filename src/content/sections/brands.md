@@ -1,7 +1,7 @@
 ---
 enable: true
-title: "Trusted by teams worldwide"
-subtitle: "Companies that rely on JMVV Technologies to build and scale their products."
+title: "Trusted by ambitious teams worldwide"
+subtitle: "Startups and enterprises that rely on JMVV Technologies to build, modernize, and scale their software."
 images:
   - src: "/images/brands/dropbox-logo-svg-150px.svg"
     alt: "Dropbox"

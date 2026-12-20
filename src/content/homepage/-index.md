@@ -13,45 +13,74 @@ banner:
 
 main_features:
   enable: true
-  title: "Are you losing real customers to the <strong>Follow-up Gap?</strong>"
-  content: "Stop wasting money on marketing if you can't respond fast enough. Our system ensures every lead gets immediate attention."
+  title: "Is outdated software slowing down your <strong>business growth?</strong>"
+  content: "Stop wrestling with rigid templates and disconnected tools. We engineer custom web, mobile, and AI-powered systems built to scale with you."
   items:
-    - "Wasted Ad Spend"
-    - "Expensive 'Franken-stack' of tools"
-    - "Scattered Customer Data"
-    - "Missed Calls Costing Thousands"
-    - "Lost Leads to Competitors"
-    - "Slow Response Times"
+    - "Slow, Outdated Legacy Systems"
+    - "Disconnected Software & Silos"
+    - "Manual, Repetitive Workflows"
+    - "Unscalable Off-the-Shelf Tools"
+    - "Security & Performance Bottlenecks"
+    - "Missed Automation Opportunities"
 
 value_props:
   enable: true
-  title: "Replace Your Clunky Tools With A <strong>Smart, All-In-One System</strong>"
-  content: "Log in to a single powerful dashboard to manage everything seamlessly."
+  title: "Custom Software Solutions <strong>Engineered for Scale</strong>"
+  content: "From full-stack web platforms and enterprise systems to AI and custom bots—we build the technology your business runs on."
   items:
     - logo: "/images/value-proposition/values-icon-1.svg"
-      title: "Automated Customer Follow-Up"
+      title: "Web Development"
+      description: "Custom websites, SaaS platforms, web applications, e-commerce, and full-stack systems built for performance and scale."
+      link: "/services"
       list:
-        - "Missed Call Auto-Responder"
-        - "24/7 Appointment Scheduler"
-        - "Instant SMS & Email Follow-Up"
+        - "Custom websites"
+        - "SaaS platforms"
+        - "APIs"
+        - "Full-stack apps"
     - logo: "/images/value-proposition/values-icon-2.svg"
-      title: "Smart Customer Database"
+      title: "Enterprise Software"
+      description: "ERP, CRM, and business management systems that unify operations and scale with your organization."
+      link: "/services"
       list:
-        - "Unified Lead Inbox"
-        - "Smart Pipeline Manager"
-        - "Client Notes & History"
+        - "ERP solutions"
+        - "CRM development"
+        - "Business process automation"
     - logo: "/images/value-proposition/values-icon-3.svg"
-      title: "Autopilot Review Generator"
+      title: "Mobile Applications"
+      description: "iOS, Android, and cross-platform mobile apps with native performance and clean user experiences."
+      link: "/services"
       list:
-        - "Automated Review Requests"
-        - "Google & Facebook Integration"
-        - "Reputation Tracking"
+        - "iOS"
+        - "Android"
+        - "Cross-platform"
+        - "Enterprise mobile"
     - logo: "/images/value-proposition/values-icon-4.svg"
-      title: "High-Converting Websites"
+      title: "AI & Machine Learning"
+      description: "AI-powered applications, intelligent automation, chatbots, and data analytics built into your software."
+      link: "/services"
       list:
-        - "Drag-and-Drop Landing Pages"
-        - "Lead Capture Forms"
-        - "Web Chat Widgets"
+        - "AI applications"
+        - "ML solutions"
+        - "Chatbots"
+        - "Data analytics"
+    - logo: "/images/value-proposition/values-icon-1.svg"
+      title: "Bot Development"
+      description: "Telegram, Discord, and custom automation bots that manage communities, moderate, and deliver alerts."
+      link: "/services"
+      list:
+        - "Telegram bots"
+        - "Discord bots"
+        - "Automation bots"
+        - "API integrations"
+    - logo: "/images/value-proposition/values-icon-2.svg"
+      title: "Software Consulting"
+      description: "Architecture consulting, legacy modernization, third-party integrations, and ongoing maintenance."
+      link: "/services"
+      list:
+        - "Architecture"
+        - "Modernization"
+        - "Integrations"
+        - "Maintenance"
 
 our_features:
   enable: true
@@ -76,23 +105,23 @@ our_features:
 
 testimonial_quote:
   enable: true
-  title: "We know you didn't start your local business to become a full-time <strong>Software Engineer</strong>"
-  quote: "Before this system, I was losing half my leads simply because I couldn't get to my phone fast enough while on jobs. Now, the system handles the follow-up for me, and I've seen a 300% jump in bookings."
+  title: "You focus on growing the business. We'll handle the <strong>engineering.</strong>"
+  quote: "Before partnering with this team, our operations were held back by legacy spreadsheets and disconnected apps. They built a custom platform and automated our core workflows—saving our team dozens of hours every single week."
 
 single_testimonial:
   enable: true
   stats:
-    - value: "10,000+"
-      label: "Lead Captured"
-    - value: "5x Faster"
-      label: "Response Time"
-    - value: "28hr/week"
-      label: "Hours Saved"
+    - value: "45+"
+      label: "Products & Systems Shipped"
+    - value: "99.9%"
+      label: "Uptime & Reliability"
+    - value: "40%"
+      label: "Faster Operational Workflows"
   testimonial:
-    quote: "This all-in-one software is exactly what our local business needed. It completely eliminated our need for 4 other separate platforms and organized our entire customer pipeline."
+    quote: "They completely transformed how we operate. Instead of juggling disconnected tools, we now have a custom-built ERP and mobile app tailored exactly to our team's workflow."
     avatar: "/images/avatar.png"
-    name: "Ronald Richards"
-    company: "Local Services Co."
+    name: "[Client Name]"
+    company: "Operations Director, Logistics Co."
 
 growth_process:
   enable: true
@@ -144,24 +173,18 @@ integrations:
 
 lead_generation:
   enable: true
-  title: "Free Resource for <strong>Local Business Owners</strong>"
-  subtitle: 'The "Leaking Bucket" Audit: 5 Ways You''re Losing Local Leads (And How to Fix Them).'
+  badge: "Free Resource for Founders & CTOs"
+  title: "The Software Architecture & Automation Checklist: 5 Ways to <strong>Eliminate Tech Bottlenecks.</strong>"
+  subtitle: "Planning a new SaaS product or modernizing a legacy system? Download our free guide to avoid costly rewrites and scale faster."
   content: |
-    Did you know that most small businesses lose up to 50% of their potential sales simply because of slow follow-up?
-
-    Download our <strong>FREE</strong> Checklist to identify the "lead leaks" in your current business and learn how to plug them with simple software automation.
+    Get our practical checklist to audit your current tech stack, identify automation opportunities, and plan your next build.
   list:
-    - "<strong>The Follow-Up Audit:</strong> A step-by-step guide to measuring your lead response time."
-    - "<strong>Automation Quick-Wins:</strong> 3 workflows you can set up today to start booking more local appointments."
-    - "<strong>The Tech Stack Check:</strong> Stop paying for 5 different software tools."
+    - "<strong>The Architecture Audit:</strong> Key checks to ensure your web or mobile app is built for scale."
+    - "<strong>AI & Bot Quick-Wins:</strong> 3 high-impact automations you can deploy to cut manual work."
+    - "<strong>Legacy Modernization Roadmap:</strong> How to upgrade outdated systems without disrupting operations."
   image: "/images/ebook.png"
   button:
     enable: true
-    label: "Get Free Checklist"
+    label: "Download Free Guide"
     link: "/contact"
-
-pricing:
-  enable: true
-  title: "Affordable <strong>Pricing Plans</strong>"
-  content: "Choose the plan that fits your local business and start growing automatically."
 ---

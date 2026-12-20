@@ -6,15 +6,18 @@ import PageHeader from "@/layouts/components/PageHeader.astro";
 import ServicesSection from "@/layouts/components/ServicesSection.astro";
 import TechStackSection from "@/layouts/components/TechStackSection.astro";
 import WhyUsSection from "@/layouts/components/WhyUsSection.astro";
+import { getListPage } from "@/lib/contentParser.astro";
+import type { ServicesSection } from "@/types";
+
+const pageData: ServicesSection = (
+  await getListPage("servicesSection", "services")
+).data;
 ---
 
-<Base
-  title="Services"
-  description="Web development, enterprise software, mobile apps, AI, bots, and consulting — built by JMVV Technologies."
->
+<Base title={pageData.page_title} description={pageData.page_description}>
   <PageHeader
-    title="Our Services"
-    subtitle="Focused engineering capabilities for your project — from custom web platforms to AI-powered automation."
+    title={pageData.page_header.title}
+    subtitle={pageData.page_header.subtitle}
   />
   <ServicesSection />
   <WhyUsSection />

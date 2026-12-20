@@ -14,13 +14,10 @@
     "sticky_header": true
   },
   "params": {
-    "contact_form_action": "#",
-    "checklist_form_action": "#",
-    "apply_form_action": "#",
     "copyright": "Copyright &copy; 2026 <strong><a target=\"_blank\" href=\"https://jmvvtechnologies.com/\">JMVV Technologies</a></strong> All Rights Reserved",
     "footer_tagline": "We build digital products, software systems, and automated solutions that help businesses move forward.",
-    "footer_email": "contact@jmvvtechnologies.com",
-    "footer_phone": "(+1) 165-320-0102"
+    "footer_email": "[your@email.com]",
+    "footer_phone": "[+XX XXXXX XXXXX]"
   },
   "navigation_button": {
     "enable": true,
@@ -34,6 +31,6 @@
   "metadata": {
     "meta_author": "jmvvtechnologies",
     "meta_image": "/images/og-image.png",
-    "meta_description": "The all-in-one marketing and sales automation platform"
+    "meta_description": "Custom web, mobile, enterprise, AI, and bot software engineered to scale with your business."
   }
 }

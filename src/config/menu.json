@@ -26,7 +26,7 @@
     }
   ],
   "footer_col_1_title": "Primary",
-  "footer_col_2_title": "Resource",
+  "footer_col_2_title": "Services",
   "footer_col_3_title": "Legal",
   "footer_primary": [
     {
@@ -38,8 +38,8 @@
       "url": "/services"
     },
     {
-      "name": "Solutions",
-      "url": "/solutions"
+      "name": "Process",
+      "url": "/#growth-process"
     },
     {
       "name": "Contact",
@@ -48,24 +48,28 @@
   ],
   "footer_resource": [
     {
-      "name": "Case Studies",
-      "url": "/case-study"
+      "name": "Web Development",
+      "url": "/services"
     },
     {
-      "name": "Elements",
-      "url": "/elements"
+      "name": "Enterprise Software",
+      "url": "/services"
     },
     {
-      "name": "Blog",
-      "url": "/blog"
+      "name": "Mobile Apps",
+      "url": "/services"
     },
     {
-      "name": "Careers",
-      "url": "/careers"
+      "name": "AI & ML",
+      "url": "/services"
     },
     {
-      "name": "Integrations",
-      "url": "/integrations"
+      "name": "Bot Development",
+      "url": "/services"
+    },
+    {
+      "name": "Consulting",
+      "url": "/services"
     }
   ],
   "footer_legal": [

@@ -4,17 +4,17 @@ badge: "Our Philosophy"
 title: "Why We Do What We Do - A Letter From <strong>Our CEO</strong>"
 ceo:
   image: "/images/avatar-lg.png"
-  name: "Ronald Richards"
+  name: "[Founder Name]"
   role: "Founder & CEO"
-letter: '<p><strong class="text-white font-normal">At JMVV, we know you started your local business to serve your community, not to become a software engineer.</strong> The problem is most modern marketing tools are too complex, scattered, and disconnected, which leaves you feeling overwhelmed and stuck in the daily admin grind.</p><br><p>We believe you shouldn''t have to pay for five different subscriptions or spend your weekends sending emails just to grow your company. We understand how frustrating it is to watch hard-earned leads slip through the cracks, which is why we built a single, unified platform that puts your follow-ups, reviews, and bookings on complete autopilot.</p>'
-letter_points_title: "Here's how we do it:"
+letter: '<p><strong class="text-white font-normal">At [Your Company Name], we know you started your business to solve real problems—not to wrestle with fragile legacy software or stitched-together tools.</strong> Too many teams are held back by slow web platforms, disconnected CRMs and ERPs, and repetitive manual workflows that drain engineering hours and stall growth.</p><br><p>We believe technology should adapt to your operations, not force you into rigid templates. That is why we engineer custom web applications, enterprise systems, mobile apps, AI solutions, and automation bots built for reliability, speed, and long-term scale.</p>'
+letter_points_title: "Here's how we build with you:"
 letter_points:
-  - "1. Plug In Your Business Data"
-  - "2. Activate Our Local Workflows"
-  - "3. Watch Your Bookings Grow"
-closing_content: "Stop wasting money on scattered tools that don't talk to each other, and instead enjoy a streamlined business with consistent, predictable revenue growth."
+  - "1. Architect for Scale & Security"
+  - "2. Ship Web, Mobile, AI & Bots Together"
+  - "3. Automate Workflows & Support Long-Term Growth"
+closing_content: "Stop losing momentum to outdated systems and disconnected tools—partner with an engineering team that turns complex requirements into dependable software."
 button:
   enable: true
-  label: "Start Your 14-Day Free Trial"
-  link: "/pricing"
+  label: "Start a Project"
+  link: "/contact"
 ---

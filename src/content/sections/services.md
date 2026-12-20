@@ -1,5 +1,10 @@
 ---
 enable: true
+page_title: "Services"
+page_description: "Web development, enterprise software, mobile apps, AI, bots, and consulting — built by JMVV Technologies."
+page_header:
+  title: "Our Services"
+  subtitle: "Focused engineering capabilities for your project — from custom web platforms to AI-powered automation."
 title: "Everything you need to build, scale, and innovate."
 subheading: "Organized into focused categories so you can find the right capability for your project — without the catalogue feel."
 items:

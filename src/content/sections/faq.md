@@ -1,20 +1,20 @@
 ---
 enable: true
-title: "Quick Answers for the Smart Investors"
-description: "Find answers to common questions about our product and services."
+title: "Frequently Asked <strong>Questions</strong>"
+description: "Everything you need to know about working with our engineering team."
 button:
   enable: true
-  label: "Get This Template"
-  link: "#!"
+  label: "Start a Project"
+  link: "/contact"
 items:
-  - question: "Is this software hard to set up?"
-    answer: "Not at all. We built this platform specifically for local business owners who aren't tech experts. We provide templates and 1-on-1 support to get you running fast."
-  - question: "What if I already have a website?"
-    answer: "You can keep your existing website! Our tools (like the Web Chat Widget and Missed Call Text-Back) easily integrate with WordPress, Wix, and Squarespace with a simple line of code."
-  - question: "Can this replace my existing CRM or Mailchimp?"
-    answer: "Yes. Our platform includes a full CRM, unlimited email marketing, and SMS capabilities. Most of our clients cancel 3-5 other software subscriptions when they switch to us."
-  - question: "How does the Missed Call Auto-Responder work?"
-    answer: "When a customer calls your business number and you don't answer, the system instantly texts them back (e.g., 'Sorry we missed your call! How can we help you?'). This stops leads from calling your competitors."
-  - question: "Are there any hidden fees?"
-    answer: "No hidden fees. You pay a simple flat monthly rate. You may just pay fractional cents directly to telecom providers for your SMS usage, exactly what it costs."
+  - question: "How does your development process and timeline work?"
+    answer: "We start with a discovery call and scoping, then move through design, development, and testing in agreed sprints. You get a clear roadmap with milestones before we write any code, and regular demos keep you in the loop throughout."
+  - question: "Can you modernize or integrate with our existing software?"
+    answer: "Yes. We regularly modernize legacy systems, refactor outdated codebases, and integrate third-party services (payment gateways, CRMs, ERPs, messaging platforms) into a unified workflow without disrupting daily operations."
+  - question: "Do you build both custom MVPs and full enterprise systems?"
+    answer: "Both. We ship focused MVPs for startups validating an idea in weeks, and we design and build enterprise-grade platforms — ERP, CRM, and internal tools — that scale with your organization."
+  - question: "What technologies do you use for AI, mobile apps, and bots?"
+    answer: "We choose the stack per project: modern web frameworks for full-stack platforms, cross-platform tooling (plus native iOS/Android where needed) for mobile, proven LLM and ML services for AI features, and official APIs for Telegram, Discord, and automation bots."
+  - question: "Do you offer ongoing maintenance and post-launch support?"
+    answer: "Yes. We offer maintenance plans covering monitoring, security updates, performance tuning, and feature iterations, so your product keeps improving after launch instead of decaying."
 ---

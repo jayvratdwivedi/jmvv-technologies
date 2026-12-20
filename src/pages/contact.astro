@@ -1,5 +1,4 @@
 ---
-import config from "@/config/config.json";
 import Base from "@/layouts/Base.astro";
 import CallToAction from "@/layouts/components/CallToAction.astro";
 import Faq from "@/layouts/components/Faq.astro";
@@ -11,9 +10,6 @@ import type { Contact } from "@/types";
 
 const contact = await getListPage("contact", "-index");
 const contactData: Contact = contact.data;
-const {
-  params: { contact_form_action: _unused },
-} = config;
 ---
 
 <Base {...contactData}>
@@ -23,36 +19,68 @@ const {
   />
 
   <!-- Contact Section -->
+
+  <!-- Contact Section -->
   <section class="section pt-0">
     <div class="container">
-      <div class="row g-7 max-lg:gap-5">
-        <!-- Left Column - Contact Cards -->
-        <div class="col-12 lg:col-5">
-          <div class="flex flex-col gap-5">
+      <div class="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-16 items-start">
+
+        <!-- Contact Information -->
+        <div class="lg:pt-4">
+          <div class="mb-9">
+            <span class="text-xs uppercase tracking-[0.2em] text-primary font-semibold">
+              Get in touch
+            </span>
+            <h2 class="mt-3 text-2xl md:text-3xl font-secondary font-semibold text-white">
+              Let's start a conversation.
+            </h2>
+            <p class="mt-3 text-text leading-relaxed max-w-md">
+              Have a project in mind or need help with something?
+              Reach out and let's explore how we can work together.
+            </p>
+          </div>
+
+          <div class="border-t border-white/10">
             {
               contactData.contact_info?.enable &&
-                contactData.contact_info.items.map((item) => {
+                contactData.contact_info.items.map((item, index) => {
                   const Container = item.type === "calendar" ? "div" : "a";
-                  const href = item.link || (item.type === "email" ? `mailto:${item.detail}` : item.type === "phone" ? `tel:${item.detail}` : undefined);
-                  
+                  const href =
+                    item.link ||
+                    (item.type === "email"
+                      ? `mailto:${item.detail}`
+                      : item.type === "phone"
+                        ? `tel:${item.detail}`
+                        : undefined);
+
                   return (
                     <Container
                       href={Container === "a" ? href : undefined}
-                      class={`flex flex-col gap-5 p-7 md:p-8 bg-white/5 rounded-2xl cursor-pointer hover:bg-white/10 transition-all duration-300 ring-1 ring-white/10 hover:ring-primary/50 group hover:scale-[1.02]`}
                       data-ghl-trigger={item.type === "calendar" ? "true" : undefined}
+                      class="group flex items-center gap-4 py-5 border-b border-white/10 cursor-pointer transition-colors duration-300 hover:bg-white/[0.025]"
                     >
-                    <div class="w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                      <DynamicIcon
-                        icon={item.icon ?? ""}
-                        className="w-10 h-10 text-white"
-                      />
-                    </div>
-                    <div class="flex flex-col gap-3">
-                      <h3 class="font-secondary font-bold text-2xl text-white">
-                        {item.title}
-                      </h3>
-                      <p class="text-text text-lg">{item.detail}</p>
-                    </div>
+                      <div class="shrink-0 w-10 h-10 flex items-center justify-center rounded-lg border border-white/10 bg-white/[0.035] text-primary">
+                        <DynamicIcon
+                          icon={item.icon ?? ""}
+                          className="w-5 h-5"
+                        />
+                      </div>
+
+                      <div class="min-w-0 flex-1">
+                        <p class="text-xs uppercase tracking-wider text-text-dark mb-1">
+                          {item.title}
+                        </p>
+                        <p class="text-sm md:text-base text-white font-medium break-words">
+                          {item.detail}
+                        </p>
+                      </div>
+
+                      <span class="text-text-dark group-hover:text-primary transition-colors">
+                        <DynamicIcon
+                          icon="arrow-up-right"
+                          className="w-4 h-4"
+                        />
+                      </span>
                     </Container>
                   );
                 })
@@ -60,80 +88,119 @@ const {
           </div>
         </div>
 
-        <!-- Right Column - Contact Form -->
-        <div class="col-12 lg:col-7">
-          <div class="p-8 md:p-10 bg-white/5 rounded-2xl">
-            <form id="contact-form" novalidate class="flex flex-col gap-10">
-              <div class="flex flex-col gap-5">
-                <div class="relative">
+        <!-- Contact Form -->
+        <div class="relative">
+          <div class="border border-white/10 bg-white/[0.025] rounded-xl p-6 md:p-9">
+
+            <div class="mb-8">
+              <h3 class="text-xl font-secondary font-semibold text-white">
+                Send us a message
+              </h3>
+              <p class="text-sm text-text mt-2">
+                Fill in the details below and we'll get back to you.
+              </p>
+            </div>
+
+            <form id="contact-form" novalidate class="flex flex-col gap-5">
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="flex flex-col gap-2">
+                  <label for="contact-name" class="text-sm text-white/80">
+                    Your name
+                  </label>
                   <input
+                    id="contact-name"
                     type="text"
                     name="name"
-                    placeholder="Name"
+                    placeholder="John Doe"
                     required
-                    class="w-full rounded-full bg-white/5 backdrop-blur-[44px] px-8 py-5 border border-border text-white placeholder:text-text-dark focus:border-primary focus:outline-none transition-colors"
+                    class="w-full rounded-lg bg-white/[0.035] px-4 py-3.5 border border-white/10 text-white text-sm placeholder:text-text-dark focus:border-primary focus:bg-white/[0.05] focus:outline-none transition-colors"
                   />
                 </div>
-                <div class="relative">
+
+                <div class="flex flex-col gap-2">
+                  <label for="contact-email" class="text-sm text-white/80">
+                    Email address
+                  </label>
                   <input
+                    id="contact-email"
                     type="email"
                     name="email"
-                    placeholder="Email Address"
+                    placeholder="john@company.com"
                     required
-                    class="w-full rounded-full bg-white/5 backdrop-blur-[44px] px-8 py-5 border border-border text-white placeholder:text-text-dark focus:border-primary focus:outline-none transition-colors"
+                    class="w-full rounded-lg bg-white/[0.035] px-4 py-3.5 border border-white/10 text-white text-sm placeholder:text-text-dark focus:border-primary focus:bg-white/[0.05] focus:outline-none transition-colors"
                   />
-                </div>
-                <div class="relative">
-                  <input
-                    type="tel"
-                    name="phone"
-                    placeholder="Phone number"
-                    required
-                    class="w-full rounded-full bg-white/5 backdrop-blur-[44px] px-8 py-5 border border-border text-white placeholder:text-text-dark focus:border-primary focus:outline-none transition-colors"
-                  />
-                </div>
-                <div class="relative">
-                  <textarea
-                    name="message"
-                    placeholder="Write your message..."
-                    rows={4}
-                    required
-                    class="w-full rounded-[20px] bg-white/5 backdrop-blur-[44px] px-8 py-5 border border-border text-white placeholder:text-text-dark focus:border-primary focus:outline-none transition-colors resize-none"
-                  ></textarea>
                 </div>
               </div>
-              <div class="flex flex-col gap-6">
-                <!-- Status messages -->
-                <div
-                  id="form-success"
-                  class="hidden rounded-2xl bg-green-500/10 border border-green-500/30 px-6 py-4 text-green-400 text-base"
-                >
-                  ✅ Message sent! We'll be in touch shortly.
-                </div>
-                <div
-                  id="form-error"
-                  class="hidden rounded-2xl bg-red-500/10 border border-red-500/30 px-6 py-4 text-red-400 text-base"
-                >
-                  ⚠️ <span id="form-error-text"
-                    >Something went wrong. Please try again.</span
-                  >
-                </div>
+
+              <div class="flex flex-col gap-2">
+                <label for="contact-phone" class="text-sm text-white/80">
+                  Phone number
+                </label>
+                <input
+                  id="contact-phone"
+                  type="tel"
+                  name="phone"
+                  placeholder="+91 00000 00000"
+                  required
+                  class="w-full rounded-lg bg-white/[0.035] px-4 py-3.5 border border-white/10 text-white text-sm placeholder:text-text-dark focus:border-primary focus:bg-white/[0.05] focus:outline-none transition-colors"
+                />
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <label for="contact-message" class="text-sm text-white/80">
+                  How can we help?
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  placeholder="Tell us a little about your project or enquiry..."
+                  rows={5}
+                  required
+                  class="w-full rounded-lg bg-white/[0.035] px-4 py-3.5 border border-white/10 text-white text-sm placeholder:text-text-dark focus:border-primary focus:bg-white/[0.05] focus:outline-none transition-colors resize-y min-h-[130px]"
+                ></textarea>
+              </div>
+
+              <!-- Status Messages -->
+              <div
+                id="form-success"
+                class="hidden rounded-lg bg-green-500/10 border border-green-500/20 px-4 py-3 text-green-400 text-sm"
+              >
+                Message sent! We'll be in touch shortly.
+              </div>
+
+              <div
+                id="form-error"
+                class="hidden rounded-lg bg-red-500/10 border border-red-500/20 px-4 py-3 text-red-400 text-sm"
+              >
+                <span id="form-error-text">
+                  Something went wrong. Please try again.
+                </span>
+              </div>
+
+              <div class="pt-2 flex items-center justify-between gap-4">
+                <p class="text-xs text-text-dark">
+                  We typically respond within 1–2 business days.
+                </p>
 
                 <button
                   type="submit"
                   id="contact-submit"
-                  class="btn btn-primary w-full py-4 text-lg font-medium transition-opacity disabled:opacity-60 disabled:cursor-not-allowed"
+                  class="btn btn-primary px-6 py-3 text-sm font-medium whitespace-nowrap transition-opacity disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  <span id="submit-label">Send Message</span>
+                  <span id="submit-label">Send message ↗</span>
                   <span id="submit-loading" class="hidden">Sending…</span>
                 </button>
               </div>
+
             </form>
           </div>
         </div>
+
       </div>
     </div>
   </section>
+
 
   <!-- FAQ -->
   <Faq />

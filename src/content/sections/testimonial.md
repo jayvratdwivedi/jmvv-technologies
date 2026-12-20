@@ -1,23 +1,23 @@
 ---
 enable: true
-title: "Real Stories From Local <strong>Business Owners</strong>"
+title: "Real Stories From <strong>Our Clients</strong>"
 
 # Testimonials
 testimonials:
-  - name: "Marvin McKinney"
-    designation: "Roofing Company Owner"
+  - name: "[Client Name]"
+    designation: "Founder, SaaS Startup"
     poster: "/images/testimonials/1.png"
-    content: "We used to lose at least 3-4 jobs a week because we couldn't answer the phone while on a roof. The Missed Call Auto-Responder immediately cut that to zero. This software pays for itself a hundred times over."
+    content: "They took our SaaS idea from wireframes to a fast, scalable full-stack web platform ahead of schedule. Our user onboarding and API performance have been rock-solid since launch."
     video: /showcase.mp4
 
-  - name: "Sarah Jenkins"
-    designation: "Dental Practice Manager"
+  - name: "[Client Name]"
+    designation: "Head of Operations"
     poster: "/images/testimonials/2.png"
-    content: "Our front desk was overwhelmed with appointment reminders and review requests. This system automated everything. Our show-up rate increased by 40% and our Google reviews doubled in two months."
+    content: "Integrating their custom AI chatbot and workflow automation cut our support team's manual workload in half. Everything connected cleanly into our existing CRM."
     video: /showcase.mp4
 
-  - name: "David Alaba"
-    designation: "HVAC Contractor"
+  - name: "[Client Name]"
+    designation: "Product Manager"
     poster: "/images/testimonials/3.png"
-    content: "I finally cancelled my subscription to 5 different tools. Having the Smart Inbox, calendar, and text campaigns in one dashboard saved me nearly $600 a month and made my life so much simpler."
+    content: "From our cross-platform mobile app to custom Telegram and Discord bots for our community, the engineering quality and communication were top-notch throughout."
 ---

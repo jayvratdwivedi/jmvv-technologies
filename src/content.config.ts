@@ -125,6 +125,8 @@ const homepageCollection = defineCollection({
         z.object({
           logo: z.string(),
           title: z.string(),
+          description: z.string().optional(),
+          link: z.string().optional(),
           list: z.array(z.string()).optional(),
         }),
       ),
@@ -206,11 +208,6 @@ const homepageCollection = defineCollection({
         link: z.string(),
       }),
     }),
-    pricing: z.object({
-      enable: z.boolean(),
-      title: z.string(),
-      content: z.string(),
-    }),
   }),
 });
 
@@ -267,53 +264,6 @@ const featuresCollection = defineCollection({
             }),
           ),
           reverse: z.boolean(),
-        }),
-      ),
-    }),
-  }),
-});
-
-const pricingCollection = defineCollection({
-  loader: glob({ pattern: "**/-*.{md,mdx}", base: "src/content/pricing" }),
-  schema: z.object({
-    ...commonFields,
-    page_header: z.object({
-      badge: z.string().optional(),
-      title: z.string(),
-      content: z.string(),
-    }),
-    toggler: z.object({ monthly_label: z.string(), yearly_label: z.string() }),
-    plans: z.array(
-      z.object({
-        title: z.string(),
-        price: z.string(),
-        yearly_price: z.string(),
-        is_featured: z.boolean(),
-        offer_text: z.string().optional(),
-        button: z.object({
-          enable: z.boolean(),
-          label: z.string(),
-          link: z.string(),
-        }),
-        description: z.string(),
-        features: z.array(
-          z.object({
-            label: z.string(),
-            included: z.boolean(),
-            tooltip: z.string().optional(),
-          }),
-        ),
-      }),
-    ),
-    comparison: z.object({
-      enable: z.boolean(),
-      badge: z.string().optional(),
-      title: z.string(),
-      headers: z.array(z.object({ label: z.string() })),
-      rows: z.array(
-        z.object({
-          feature: z.string(),
-          values: z.array(z.union([z.string(), z.boolean()])),
         }),
       ),
     }),
@@ -380,67 +330,6 @@ const caseStudyCollection = defineCollection({
   }),
 });
 
-const careersCollection = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "src/content/careers" }),
-  schema: z.object({
-    ...commonFields,
-    // index-level fields
-    page_header: z.object({ title: z.string() }).optional(),
-    gallery: z
-      .object({
-        enable: z.boolean(),
-        items: z.array(
-          z.object({
-            src: z.string(),
-            alt: z.string(),
-            class: z.string().optional(),
-          }),
-        ),
-      })
-      .optional(),
-    what_we_offer: z
-      .object({
-        enable: z.boolean(),
-        title: z.string(),
-        subtitle: z.string(),
-        offers: z
-          .array(
-            z.object({
-              logo: z.string(),
-              title: z.string(),
-              list: z.array(z.string()).optional(),
-            }),
-          )
-          .optional(),
-      })
-      .optional(),
-    staff_testimonials: z
-      .object({
-        enable: z.boolean(),
-        title: z.string(),
-        items: z.array(
-          z.object({
-            quote: z.string(),
-            avatar: z.string(),
-            name: z.string(),
-            designation: z.string(),
-          }),
-        ),
-      })
-      .optional(),
-    open_positions: z.object({ enable: z.boolean() }).optional(),
-    // individual job fields
-    type: z.string().optional(),
-    location: z.string().optional(),
-    banner_image: z.string().optional(),
-    job_info: z
-      .array(
-        z.object({ label: z.string(), value: z.string(), icon: z.string() }),
-      )
-      .optional(),
-  }),
-});
-
 const integrationsCollection = defineCollection({
   loader: glob({ pattern: "**/-*.{md,mdx}", base: "src/content/integrations" }),
   schema: z.object({
@@ -491,26 +380,6 @@ const ctaSectionCollection = defineCollection({
   }),
 });
 
-const comparisonRowSectionCollection = defineCollection({
-  loader: glob({
-    pattern: "comparison-row.{md,mdx}",
-    base: "src/content/sections",
-  }),
-  schema: z.object({
-    enable: z.boolean(),
-    badge: z.string().optional(),
-    title: z.string(),
-    price_suffix: z.string().optional(),
-    items: z.array(
-      z.object({
-        title: z.string(),
-        price: z.string(),
-        images: z.array(z.string()),
-      }),
-    ),
-  }),
-});
-
 const faqSectionCollection = defineCollection({
   loader: glob({ pattern: "faq.{md,mdx}", base: "src/content/sections" }),
   schema: z.object({
@@ -531,6 +400,11 @@ const servicesSectionCollection = defineCollection({
   loader: glob({ pattern: "services.{md,mdx}", base: "src/content/sections" }),
   schema: z.object({
     enable: z.boolean(),
+    page_title: z.string().optional(),
+    page_description: z.string().optional(),
+    page_header: z
+      .object({ title: z.string(), subtitle: z.string() })
+      .optional(),
     title: z.string(),
     subheading: z.string(),
     items: z.array(
@@ -571,16 +445,6 @@ const techStackSectionCollection = defineCollection({
     mobile: z.string(),
     ai_data: z.string(),
     infrastructure: z.string(),
-  }),
-});
-
-const useCasesSectionCollection = defineCollection({
-  loader: glob({ pattern: "use-cases.{md,mdx}", base: "src/content/sections" }),
-  schema: z.object({
-    enable: z.boolean(),
-    title: z.string(),
-    subtitle: z.string(),
-    items: z.array(z.string()),
   }),
 });
 
@@ -633,26 +497,6 @@ const testimonialSectionCollection = defineCollection({
   }),
 });
 
-const businessNeedsSectionCollection = defineCollection({
-  loader: glob({
-    pattern: "business-needs.{md,mdx}",
-    base: "src/content/sections",
-  }),
-  schema: z.object({
-    enable: z.boolean(),
-    badge: z.string().optional(),
-    title: z.string(),
-    items: z.array(
-      z.object({
-        image: z.string(),
-        number: z.string(),
-        title: z.string(),
-        content: z.string(),
-      }),
-    ),
-  }),
-});
-
 export const collections = {
   blog: blogCollection,
   blogIndex: blogIndexCollection,
@@ -661,19 +505,14 @@ export const collections = {
   contact: contactCollection,
   homepage: homepageCollection,
   features: featuresCollection,
-  pricing: pricingCollection,
   caseStudy: caseStudyCollection,
-  careers: careersCollection,
   integrations: integrationsCollection,
   ctaSection: ctaSectionCollection,
   faqSection: faqSectionCollection,
   servicesSection: servicesSectionCollection,
   whyUsSection: whyUsSectionCollection,
   techStackSection: techStackSectionCollection,
-  useCasesSection: useCasesSectionCollection,
   brandsSection: brandsSectionCollection,
   ourStorySection: ourStorySectionCollection,
   testimonialSection: testimonialSectionCollection,
-  comparisonRowSection: comparisonRowSectionCollection,
-  businessNeedsSection: businessNeedsSectionCollection,
 };

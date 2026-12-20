@@ -113,50 +113,81 @@ import { sporeCanvas } from "./particleCanvas.js";
     );
   }
 
-  // Pricing toggle: Monthly ↔ Yearly with animated transitions
-  // Uses a hidden checkbox input with data-pricing-toggle
-  // Labels with .price-toggler-btn get .active class
-  // Price spans with data-price-tag-monthly / data-price-tag-yearly get .active / .inactive
-  function pricingToggle() {
-    const toggle = document.querySelector("[data-pricing-toggle]");
-    const labels = document.querySelectorAll(".price-toggler-btn");
-    if (!toggle) return;
+  // Count-up animation for stat numbers (e.g. "50+", "99.9%", "40%")
+  function countUpStats() {
+    const elements = Array.from(document.querySelectorAll("[data-countup]"));
+    if (!elements.length) return;
 
-    toggle.addEventListener("change", (e) => {
-      const isYearly = e.target.checked;
+    const parseValue = (raw) => {
+      const text = (raw || "").trim();
+      const match = text.match(/^([^\d-]*)(-?\d+(?:\.\d+)?)(.*)$/);
+      if (!match) return null;
+      const [, prefix, numberStr, suffix] = match;
+      const decimals = numberStr.includes(".")
+        ? numberStr.split(".")[1].length
+        : 0;
+      return {
+        prefix,
+        suffix,
+        target: parseFloat(numberStr),
+        decimals,
+      };
+    };
 
-      // Toggle label active states
-      if (isYearly) {
-        labels[0]?.classList.remove("active");
-        labels[1]?.classList.add("active");
-      } else {
-        labels[0]?.classList.add("active");
-        labels[1]?.classList.remove("active");
-      }
+    const formatValue = (value, meta) => {
+      const fixed = value.toFixed(meta.decimals);
+      // Preserve original decimal style (no locale changes) to avoid surprises.
+      return `${meta.prefix}${fixed}${meta.suffix}`;
+    };
 
-      const monthlyElements = document.querySelectorAll(
-        "[data-price-tag-monthly]",
-      );
-      const yearlyElements = document.querySelectorAll(
-        "[data-price-tag-yearly]",
-      );
-      const elementsToHide = isYearly ? monthlyElements : yearlyElements;
-      const elementsToShow = isYearly ? yearlyElements : monthlyElements;
+    const animate = (el) => {
+      if (el.dataset.countupDone === "true") return;
+      const raw = el.getAttribute("data-countup-value") || el.textContent || "";
+      const meta = parseValue(raw);
+      if (!meta) return;
+      // Skip non-numeric / not-meaningful-to-animate values (e.g. "24/7")
+      if (!Number.isFinite(meta.target)) return;
 
-      elementsToHide.forEach((el, index) => {
-        setTimeout(() => {
-          el.classList.remove("active");
-          el.classList.add("inactive");
-        }, index * 150);
+      el.dataset.countupDone = "true";
+      const start = 0;
+      const obj = { value: start };
+      const duration = Math.min(2.8, Math.max(1.4, meta.target / 60 + 1.2));
+
+      // Set initial display to 0 in the same format.
+      el.textContent = formatValue(0, meta);
+
+      gsap.to(obj, {
+        value: meta.target,
+        duration,
+        ease: "power2.out",
+        onUpdate: () => {
+          el.textContent = formatValue(obj.value, meta);
+        },
+        onComplete: () => {
+          el.textContent = formatValue(meta.target, meta);
+        },
       });
+    };
 
-      elementsToShow.forEach((el, index) => {
-        setTimeout(() => {
-          el.classList.add("active");
-          el.classList.remove("inactive");
-        }, index * 150);
-      });
-    });
+    // Fallback if IntersectionObserver is unavailable
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach(animate);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animate(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.35 },
+    );
+
+    elements.forEach((el) => observer.observe(el));
   }
 
   function init() {
@@ -167,7 +198,7 @@ import { sporeCanvas } from "./particleCanvas.js";
     heroVideo();
     updateTrustedPartners();
     sporesEffect();
-    pricingToggle();
+    countUpStats();
   }
 
   // Run immediately — module scripts are deferred, DOM is already ready

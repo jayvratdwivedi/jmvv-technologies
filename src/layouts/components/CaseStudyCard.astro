@@ -46,7 +46,11 @@ const { image, logo, company, badge, title, description, stats, href } =
         <div class="flex items-center justify-between gap-8 mt-20">
           {stats.slice(0, 2).map((stat) => (
             <div class="flex flex-col">
-              <div class="text-h3 font-bold font-secondary text-white">
+              <div
+                class="text-h3 font-bold font-secondary text-white"
+                data-countup
+                data-countup-value={stat.value}
+              >
                 {stat.value}
               </div>
               <p class="text-sm text-text tracking-wide">{stat.label}</p>

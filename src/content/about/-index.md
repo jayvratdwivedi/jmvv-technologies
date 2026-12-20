@@ -1,76 +1,76 @@
 ---
 title: "About Us"
-meta_title: "About Us - All-In-One Local Business Software"
-description: "Your System-Driven Growth Partner."
+meta_title: "About Us - Custom Software, AI & Bot Engineering"
+description: "Engineering scalable web platforms, enterprise systems, mobile apps, AI solutions, and custom bots."
 image: ""
 draft: false
 
 page_header:
-  title: "Your System-Driven <strong>Growth Partner.</strong>"
-  subtitle: "We believe local businesses shouldn't have to hire a full-time IT department just to get more customers. We built this platform to put your growth on autopilot."
+  title: "Your Engineering-Driven <strong>Growth Partner.</strong>"
+  subtitle: "We build custom web applications, enterprise software, mobile apps, AI systems, and automation bots that eliminate bottlenecks and scale with your business."
   image: "/images/about_hero.png"
 
 stats:
   enable: true
   items:
-    - value: "10,000+"
-      label: "Local Businesses Served"
-    - value: "5M+"
-      label: "Leads Captured"
+    - value: "45+"
+      label: "Products & Systems Shipped"
+    - value: "20+"
+      label: "APIs & Bots Deployed"
     - value: "24/7"
-      label: "Automated Workflows"
-    - value: "99%"
-      label: "Platform Uptime"
+      label: "Automated Pipelines"
+    - value: "99.9%"
+      label: "Production Uptime"
 
 our_team:
   enable: true
   badge: "Our Team"
-  title: "Meet Our <strong>Team Of Experts</strong>"
+  title: "Meet Our <strong>Engineering Leaders</strong>"
   members:
     - image: "/images/peoples/Profile Image.png"
-      name: "Josh Wangombe"
-      role: "Co-Founder & CTO"
-    - image: "/images/peoples/Profile Image-1.png"
-      name: "Daniel Jenson"
+      name: "[Founder 1 Name]"
       role: "Co-Founder & CEO"
-    - image: "/images/peoples/Profile Image-2.png"
-      name: "Toun Aalbers"
+    - image: "/images/peoples/Profile Image-1.png"
+      name: "[Founder 2 Name]"
       role: "Co-Founder & CTO"
+    - image: "/images/peoples/Profile Image-2.png"
+      name: "[Lead Name]"
+      role: "Head of AI & Automation"
     - image: "/images/peoples/Profile Image-3.png"
-      name: "Peter van Ursel"
-      role: "Customer Success Director"
+      name: "[Director Name]"
+      role: "Delivery & Client Success Lead"
 
 core_values:
   enable: true
   badge: "Our Core Mission"
-  title: "Empowering Local Businesses to <strong>Thrive and Scale</strong>"
-  subtitle: "We replace the outdated, scattered tools with one powerful platform, so you can focus on what matters most: serving your clients and customers."
+  title: "Empowering Teams to <strong>Build and Scale</strong>"
+  subtitle: "We replace fragmented software and manual workflows with maintainable architecture, intelligent automation, and reliable engineering."
   items:
     - logo: "/images/icons/innovation.svg"
-      title: "Simplicity First"
+      title: "Architecture First"
       is_starred: false
     - logo: "/images/icons/security.svg"
-      title: "Bank-Level Security"
+      title: "Security by Design"
       is_starred: false
     - logo: "/images/icons/collaboration.svg"
-      title: "Local Focus"
+      title: "Transparent Delivery"
       is_starred: false
     - logo: "/images/icons/result-driven.svg"
-      title: "Results-Driven Tools"
+      title: "Measurable Impact"
       is_starred: false
     - logo: "/images/icons/creativity.svg"
-      title: "Automated Growth"
+      title: "Applied AI & Bots"
       is_starred: true
     - logo: "/images/icons/innovation.svg"
       title: "Client-Centric"
       is_starred: false
     - logo: "/images/icons/membership.svg"
-      title: "No Hidden Fees"
+      title: "Clear Scope & Pricing"
       is_starred: false
     - logo: "/images/icons/starred-folder.svg"
-      title: "Reliable Support"
+      title: "Long-Term Support"
       is_starred: false
     - logo: "/images/features-menu-icon.svg"
-      title: "Continuous Updates"
+      title: "Continuous Evolution"
       is_starred: false
 ---

@@ -117,42 +117,6 @@
       el.style.display = isStarred === "true" ? "block" : "none";
     });
 
-    // BN Cards indent on desktop
-    const bnCardsLayout = () => {
-      const bnCards = document.querySelectorAll("[data-bn-card]");
-      bnCards.forEach((card) => {
-        const cardNumber = card.getAttribute("data-bn-card");
-        if (cardNumber) {
-          if (window.innerWidth > 1280) {
-            card.style.marginInline = `${(cardNumber - 1) * 38}px`;
-          } else {
-            card.style.marginInline = "0px";
-          }
-        }
-      });
-    };
-    window.addEventListener("resize", bnCardsLayout);
-    bnCardsLayout();
-
-    // Comparison Row - randomize images
-    const comparisonRows = document.querySelectorAll(
-      "[data-comparison-row-images-path]",
-    );
-    comparisonRows.forEach((row) => {
-      const images = JSON.parse(row.dataset.comparisonRowImagesPath);
-      const container = row;
-      container.innerHTML = "";
-      images.sort(() => 0.5 - Math.random());
-      images.slice(0, Math.floor(Math.random() * 4) + 2).forEach((imgPath) => {
-        const img = document.createElement("img");
-        img.src = imgPath;
-        img.alt = "Comparison Image";
-        img.draggable = false;
-        img.className = "max-h-12";
-        container.appendChild(img);
-      });
-    });
-
     // Testimonial Videos: autoplay muted inline (playsinline + muted satisfies iOS autoplay)
     document.querySelectorAll("[data-testimonial-video] video").forEach((video) => {
       video.play().catch(() => {});
