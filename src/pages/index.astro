@@ -26,14 +26,14 @@ const homepageData: Homepage = homepage.data;
           <canvas class="heroSporeCanvas w-full"></canvas>
         </div>
       </div>
-      <div class="row justify-center">
-        <div class="mb-20 text-center relative">
+      <div class="row flex flex-col lg:flex-row gap-6 lg:gap-20 items-start">
+        <div class="mb-20 text-left relative lg:w-[50%]">
           <h1
-            class="mb-8 lg:col-9 mx-auto text-h3 lg:text-h1 hasHighlight"
+            class="mb-8 lg:col-9 text-h3 lg:text-h1 hasHighlight"
             set:html={markdownify(homepageData.banner.title)}
           />
-          <p class="mb-10 lg:col-6 mx-auto">{homepageData.banner.content}</p>
-          <div class="flex gap-4 justify-center items-center flex-wrap">
+          <p class="mb-10 lg:col-6">{homepageData.banner.content}</p>
+          <div class="flex gap-4 items-center flex-wrap">
             <a
               class="btn btn-primary"
               rel="noopener noreferrer"
@@ -50,14 +50,26 @@ const homepageData: Homepage = homepage.data;
             </a>
           </div>
         </div>
-        <div class="col-12">
+        <div class="flex w-full items-center justify-center lg:w-[36%]">
           <div
-            class="flex justify-center w-full perspective-near xl:perspective-dramatic"
+            class="relative w-full overflow-hidden rounded-xl aspect-[820/760]"
           >
-            <VideoShowcase />
+            <lottie-player
+              src="/scripts/new.json"
+              background="transparent"
+              speed="1"
+              style="width: 100%; height: 100%; display: block"
+              loop
+              autoplay
+            ></lottie-player>
           </div>
         </div>
       </div>
+      <script
+        is:inline
+        defer
+        src="https://unpkg.com/@lottiefiles/lottie-player@2.0.8/dist/lottie-player.js"
+      ></script>
     </div>
     <div
       class="absolute left-1/2 top-0 -translate-y-1/2 -translate-x-1/2 size-160 xl:size-300 -z-20 blur-2xl"
@@ -438,7 +450,8 @@ const homepageData: Homepage = homepage.data;
 
   <Testimonial />
 
-  
+  <VideoShowcase />
+
 
   <CallToAction />
   <Faq />

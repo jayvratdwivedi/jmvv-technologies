@@ -29,7 +29,7 @@ const latestPosts = allPosts.filter((p) => p.id !== featuredPost.id);
 <Base {...pageData}>
   <PageHeader
     eyebrow="Blog"
-    title={markdownify(pageData.page_header?.title ?? pageData.title)}
+    title={await markdownify(pageData.page_header?.title ?? pageData.title)}
   />
 
   <!-- Featured Article -->

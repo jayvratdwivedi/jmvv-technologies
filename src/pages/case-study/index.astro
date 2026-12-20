@@ -18,7 +18,7 @@ const caseStudies = await getSinglePage("caseStudy");
 <Base {...pageData}>
   <PageHeader
     eyebrow="Case Studies"
-    title={markdownify(pageData.page_header!.title)}
+    title={await markdownify(pageData.page_header!.title)}
     subtitle={pageData.page_header!.content}
   />
 
