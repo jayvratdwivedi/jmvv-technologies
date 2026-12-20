@@ -64,7 +64,7 @@
 
 /* Highlight */
 .hasHighlight strong {
-  @apply text-primary;
+  @apply text-primary-light;
 }
 
 /* notice */

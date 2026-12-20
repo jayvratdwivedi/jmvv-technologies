@@ -18,7 +18,7 @@ const testimonialData: TestimonialSection = testimonialEntry.data;
           <h2 class="title hasHighlight" set:html={testimonialData.title} />
         </div>
         <div class="section-content">
-          <div class="grid md:grid-cols-2 xl:grid-cols-3 border-t border-white/10 liquid-glass-panel">
+          <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6 border-t border-white/10 liquid-glass-panel">
             {testimonialData.testimonials.map((item) => (
               <TestimonialCard
                 poster={item.poster}

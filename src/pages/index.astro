@@ -231,9 +231,9 @@ const homepageData: Homepage = homepage.data;
             </p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-white/10 liquid-glass-panel">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-white/10 liquid-glass-panel">
             {homepageData.main_features.items.map((item: string) => (
-              <div class="group flex items-start gap-4 border-b border-white/10 py-6 sm:pr-5 liquid-glass-cell">
+              <div class="group flex items-start gap-4 border-b border-white/10 px-6 py-6 sm:pr-5 liquid-glass-cell">
                 <span class="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
                 <p class="text-base font-medium text-white/75 transition-colors group-hover:text-white">
                   {item}
@@ -267,9 +267,9 @@ const homepageData: Homepage = homepage.data;
         </div>
 
         <div class="section-content">
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-white/10 liquid-glass-panel">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 border-t border-white/10 liquid-glass-panel">
             {homepageData.value_props.items.map((item: any, index: number) => (
-              <div class="border-b border-white/10 p-6 lg:p-8 md:border-r md:max-lg:even:border-r-0 lg:nth-[3n]:border-r-0 lg:nth-[3n+1]:pl-0 md:max-lg:odd:pl-0 liquid-glass-cell transition-colors hover:bg-white/[0.02]">
+              <div class="border-b border-white/10 p-6 lg:p-8 md:border-r md:max-lg:even:border-r-0 lg:nth-[3n]:border-r-0 md:max-lg:odd:pl-0 liquid-glass-cell transition-colors hover:bg-white/[0.02]">
                 <span class="mb-8 block text-xs tracking-widest text-primary/80">
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -403,7 +403,7 @@ const homepageData: Homepage = homepage.data;
         </div>
 
         <div class="section-content">
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 border-t border-white/10 liquid-glass-panel">
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 border-t border-white/10 liquid-glass-panel">
             {homepageData.growth_process.items.map((item: any, index: number) => (
               <ProcessCard
                 title={item.title}
