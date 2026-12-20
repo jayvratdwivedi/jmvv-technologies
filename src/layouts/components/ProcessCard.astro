@@ -9,7 +9,7 @@ interface Props {
 const { title, content, step } = Astro.props;
 ---
 
-<div class="relative border-b border-white/10 py-8 md:px-6 md:border-r md:border-white/10 md:max-xl:even:border-r-0 xl:nth-[3n]:border-r-0 xl:nth-[3n+1]:pl-0 md:max-xl:odd:pl-0">
+<div class="relative border-b border-white/10 p-6 lg:p-8 md:border-r md:border-white/10 md:max-xl:even:border-r-0 xl:nth-[3n]:border-r-0 liquid-glass-cell">
   <span class="text-xs font-semibold tracking-widest text-primary">
     STEP {String(step).padStart(2, "0")}
   </span>

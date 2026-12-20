@@ -37,8 +37,8 @@ const latestPosts = allPosts.filter((p) => p.id !== featuredPost.id);
     (pageData.featured_post?.enable ?? true) && (
       <section class="section">
         <div class="container">
-          <div class="grid gap-8 lg:gap-12 lg:grid-cols-[1fr_1.03fr] pb-16 border-b border-white/10">
-            <div class="overflow-hidden rounded-2xl border border-white/10">
+          <div class="grid gap-8 lg:gap-12 lg:grid-cols-[1fr_1.03fr] pb-16 border-b border-white/10 liquid-glass-panel">
+            <div class="overflow-hidden rounded-2xl border border-white/10 liquid-glass-cell">
               <ImageMod
                 src={
                   featuredPost.data.image ?? "/images/blog/featured-cover.png"
@@ -81,7 +81,7 @@ const latestPosts = allPosts.filter((p) => p.id !== featuredPost.id);
             </h2>
           </div>
 
-          <div class="grid md:grid-cols-2 xl:grid-cols-3 border-t border-white/10">
+          <div class="grid md:grid-cols-2 xl:grid-cols-3 border-t border-white/10 liquid-glass-panel">
             {latestPosts.map((post) => (
               <BlogCard
                 image={post.data.image ?? "/images/blog/post-1.png"}

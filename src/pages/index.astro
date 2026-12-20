@@ -231,9 +231,9 @@ const homepageData: Homepage = homepage.data;
             </p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-white/10">
+          <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-white/10 liquid-glass-panel">
             {homepageData.main_features.items.map((item: string) => (
-              <div class="group flex items-start gap-4 border-b border-white/10 py-6 sm:pr-5">
+              <div class="group flex items-start gap-4 border-b border-white/10 py-6 sm:pr-5 liquid-glass-cell">
                 <span class="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
                 <p class="text-base font-medium text-white/75 transition-colors group-hover:text-white">
                   {item}
@@ -253,38 +253,36 @@ const homepageData: Homepage = homepage.data;
   homepageData.value_props.enable && (
     <section class="section relative isolate">
       <div class="container">
-        <div class="section-container">
-          <div class="section-intro">
-            <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-              Why work with us
-            </p>
-            <h2
-              class="title hasHighlight"
-              set:html={markdownify(homepageData.value_props.title)}
-            />
-            <p class="subtitle">
-              {homepageData.value_props.content}
-            </p>
-          </div>
+        <div class="section-intro">
+          <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            Why work with us
+          </p>
+          <h2
+            class="title hasHighlight"
+            set:html={markdownify(homepageData.value_props.title)}
+          />
+          <p class="subtitle">
+            {homepageData.value_props.content}
+          </p>
+        </div>
 
-          <div class="section-content">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-white/10">
-              {homepageData.value_props.items.map((item: any, index: number) => (
-                <div class="border-b border-white/10 p-6 lg:p-8 md:border-r md:max-lg:even:border-r-0 lg:nth-[3n]:border-r-0 lg:nth-[3n+1]:pl-0 md:max-lg:odd:pl-0 transition-colors hover:bg-white/[0.02]">
-                  <span class="mb-8 block text-xs tracking-widest text-primary/80">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+        <div class="section-content">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-white/10 liquid-glass-panel">
+            {homepageData.value_props.items.map((item: any, index: number) => (
+              <div class="border-b border-white/10 p-6 lg:p-8 md:border-r md:max-lg:even:border-r-0 lg:nth-[3n]:border-r-0 lg:nth-[3n+1]:pl-0 md:max-lg:odd:pl-0 liquid-glass-cell transition-colors hover:bg-white/[0.02]">
+                <span class="mb-8 block text-xs tracking-widest text-primary/80">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
 
-                  <ValueCard
-                    logo={item.logo}
-                    title={item.title}
-                    description={item.description}
-                    link={item.link}
-                    list={item.list}
-                  />
-                </div>
-              ))}
-            </div>
+                <ValueCard
+                  logo={item.logo}
+                  title={item.title}
+                  description={item.description}
+                  link={item.link}
+                  list={item.list}
+                />
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -298,7 +296,7 @@ const homepageData: Homepage = homepage.data;
   homepageData.testimonial_quote.enable && (
     <section class="section">
       <div class="container">
-        <div class="mx-auto max-w-5xl border-y border-white/10 py-14 md:py-20">
+        <div class="mx-auto max-w-5xl border-y border-white/10 py-14 md:py-20 liquid-glass-quote">
           <p class="mb-8 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
             A perspective on our work
           </p>
@@ -322,67 +320,65 @@ const homepageData: Homepage = homepage.data;
   homepageData.single_testimonial.enable && (
     <section class="section relative isolate">
       <div class="container">
-        <div class="section-container">
 
-          {/* Statistics */}
-          <div class="grid grid-cols-1 sm:grid-cols-3 border-y border-white/10">
-            {homepageData.single_testimonial.stats.map((stat: any) => (
-              <div class="py-7 sm:px-7 sm:border-r sm:border-white/10 last:border-r-0">
-                <p
-                  class="text-3xl md:text-4xl font-semibold tracking-tight text-white"
-                  data-countup
-                  data-countup-value={stat.value}
-                >
-                  {stat.value}
-                </p>
-                <p class="mt-2 text-sm text-white/45">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* Testimonial */}
-          <div class="mt-16 grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
-
-            <div>
-              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-                Client feedback
+        {/* Statistics */}
+        <div class="grid grid-cols-1 sm:grid-cols-3 border-y border-white/10 liquid-glass-panel">
+          {homepageData.single_testimonial.stats.map((stat: any) => (
+            <div class="py-7 sm:px-7 sm:border-r sm:border-white/10 last:border-r-0">
+              <p
+                class="text-3xl md:text-4xl font-semibold tracking-tight text-white"
+                data-countup
+                data-countup-value={stat.value}
+              >
+                {stat.value}
               </p>
-              <h3 class="mt-4 text-3xl font-semibold tracking-tight text-white md:text-4xl">
-                Real experiences.
-                <span class="block text-white/40">
-                  Meaningful partnerships.
-                </span>
-              </h3>
+              <p class="mt-2 text-sm text-white/45">
+                {stat.label}
+              </p>
             </div>
+          ))}
+        </div>
 
-            <div>
-              <blockquote class="text-xl leading-relaxed tracking-tight text-white/85 md:text-2xl">
-                “{homepageData.single_testimonial.testimonial.quote}”
-              </blockquote>
+        {/* Testimonial */}
+        <div class="mt-16 grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
 
-              <div class="mt-9 flex items-center gap-4 border-t border-white/10 pt-7">
-                <ImageMod
-                  height={52}
-                  width={52}
-                  class="size-12 shrink-0 rounded-full object-cover"
-                  src={homepageData.single_testimonial.testimonial.avatar}
-                  alt={homepageData.single_testimonial.testimonial.name}
-                />
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+              Client feedback
+            </p>
+            <h3 class="mt-4 text-3xl font-semibold tracking-tight text-white md:text-4xl">
+              Real experiences.
+              <span class="block text-white/40">
+                Meaningful partnerships.
+              </span>
+            </h3>
+          </div>
 
-                <div class="min-w-0">
-                  <p class="text-sm font-semibold text-white">
-                    {homepageData.single_testimonial.testimonial.name}
-                  </p>
-                  <p class="mt-1 text-sm text-white/45">
-                    {homepageData.single_testimonial.testimonial.company}
-                  </p>
-                </div>
+          <div>
+            <blockquote class="text-xl leading-relaxed tracking-tight text-white/85 md:text-2xl">
+              “{homepageData.single_testimonial.testimonial.quote}”
+            </blockquote>
+
+            <div class="mt-9 flex items-center gap-4 border-t border-white/10 pt-7">
+              <ImageMod
+                height={52}
+                width={52}
+                class="size-12 shrink-0 rounded-full object-cover"
+                src={homepageData.single_testimonial.testimonial.avatar}
+                alt={homepageData.single_testimonial.testimonial.name}
+              />
+
+              <div class="min-w-0">
+                <p class="text-sm font-semibold text-white">
+                  {homepageData.single_testimonial.testimonial.name}
+                </p>
+                <p class="mt-1 text-sm text-white/45">
+                  {homepageData.single_testimonial.testimonial.company}
+                </p>
               </div>
             </div>
-
           </div>
+
         </div>
       </div>
     </section>
@@ -396,41 +392,37 @@ const homepageData: Homepage = homepage.data;
   homepageData.growth_process.enable && (
     <section class="section relative isolate">
       <div class="container">
-        <div class="section-container">
+        <div class="section-intro">
+          <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            How we work
+          </p>
+          <h2
+            class="title hasHighlight"
+            set:html={markdownify(homepageData.growth_process.title)}
+          />
+        </div>
 
-          <div class="section-intro">
-            <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-              How we work
-            </p>
-            <h2
-              class="title hasHighlight"
-              set:html={markdownify(homepageData.growth_process.title)}
-            />
+        <div class="section-content">
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 border-t border-white/10 liquid-glass-panel">
+            {homepageData.growth_process.items.map((item: any, index: number) => (
+              <ProcessCard
+                title={item.title}
+                content={item.content}
+                step={index + 1}
+              />
+            ))}
           </div>
 
-          <div class="section-content">
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 border-t border-white/10">
-              {homepageData.growth_process.items.map((item: any, index: number) => (
-  <ProcessCard
-    title={item.title}
-    content={item.content}
-    step={index + 1}
-  />
-))}
+          {homepageData.growth_process.button.enable && (
+            <div class="mt-10">
+              <a
+                href={homepageData.growth_process.button.link}
+                class="btn btn-primary"
+              >
+                {homepageData.growth_process.button.label}
+              </a>
             </div>
-
-            {homepageData.growth_process.button.enable && (
-              <div class="mt-10">
-                <a
-                  href={homepageData.growth_process.button.link}
-                  class="btn btn-primary"
-                >
-                  {homepageData.growth_process.button.label}
-                </a>
-              </div>
-            )}
-          </div>
-
+          )}
         </div>
       </div>
     </section>

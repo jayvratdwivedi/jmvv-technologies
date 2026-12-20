@@ -9,28 +9,26 @@ if (!whyUsData.enable) return;
 
 <section class="section relative isolate overflow-hidden">
   <div class="container">
-    <div class="section-container">
-      <div class="section-intro">
-        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-          Why choose us
-        </p>
-        <h2 class="title hasHighlight" set:html={whyUsData.title} />
-        <p class="subtitle mt-4">{whyUsData.subtitle}</p>
-      </div>
-      <div class="section-content">
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 border-t border-white/10">
-          {whyUsData.items.map((item) => (
-            <div class="border-b border-white/10 p-6 lg:p-8 sm:border-r lg:nth-[3n]:border-r-0 sm:max-lg:even:border-r-0 flex flex-col h-full transition-colors hover:bg-white/[0.02]">
-              <span class="text-xs font-semibold tracking-widest text-primary mb-6 block">
-                {item.number}
-              </span>
-              <h3 class="text-xl font-secondary font-semibold tracking-tight text-white mb-3">
-                {item.title}
-              </h3>
-              <p class="text-sm leading-7 text-white/55">{item.description}</p>
-            </div>
-          ))}
-        </div>
+    <div class="section-intro">
+      <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+        Why choose us
+      </p>
+      <h2 class="title hasHighlight" set:html={whyUsData.title} />
+      <p class="subtitle mt-4">{whyUsData.subtitle}</p>
+    </div>
+    <div class="section-content">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 border-t border-white/10 liquid-glass-panel">
+        {whyUsData.items.map((item) => (
+          <div class="border-b border-white/10 p-6 lg:p-8 sm:border-r lg:nth-[3n]:border-r-0 sm:max-lg:even:border-r-0 liquid-glass-cell">
+            <span class="text-xs font-semibold tracking-widest text-primary mb-6 block">
+              {item.number}
+            </span>
+            <h3 class="text-xl font-secondary font-semibold tracking-tight text-white mb-3">
+              {item.title}
+            </h3>
+            <p class="text-sm leading-7 text-white/55">{item.description}</p>
+          </div>
+        ))}
       </div>
     </div>
   </div>

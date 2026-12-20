@@ -8,7 +8,7 @@ interface Props {
 const { logo, title, is_starred } = Astro.props;
 ---
 
-<div class="p-6 lg:p-8 border-b border-white/10 sm:border-r lg:nth-[3n]:border-r-0 sm:max-lg:even:border-r-0 relative transition-colors hover:bg-white/[0.02]">
+<div class="p-6 lg:p-8 border-b border-white/10 sm:border-r lg:nth-[3n]:border-r-0 sm:max-lg:even:border-r-0 relative liquid-glass-cell">
   <ImageMod src={logo} alt={`${title} icon`} class="mb-6" />
   <h3 class="text-xl font-secondary font-semibold tracking-tight text-white mb-2">
     {title}

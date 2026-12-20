@@ -11,25 +11,23 @@ const testimonialData: TestimonialSection = testimonialEntry.data;
   testimonialData.enable && (
     <section class="section relative">
       <div class="container">
-        <div class="section-container">
-          <div class="section-intro">
-            <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-              Testimonials
-            </p>
-            <h2 class="title hasHighlight" set:html={testimonialData.title} />
-          </div>
-          <div class="section-content">
-            <div class="grid md:grid-cols-2 xl:grid-cols-3 border-t border-white/10">
-              {testimonialData.testimonials.map((item) => (
-                <TestimonialCard
-                  poster={item.poster}
-                  name={item.name}
-                  designation={item.designation}
-                  content={item.content}
-                  objectPosition={item.object_position}
-                />
-              ))}
-            </div>
+        <div class="section-intro">
+          <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            Testimonials
+          </p>
+          <h2 class="title hasHighlight" set:html={testimonialData.title} />
+        </div>
+        <div class="section-content">
+          <div class="grid md:grid-cols-2 xl:grid-cols-3 border-t border-white/10 liquid-glass-panel">
+            {testimonialData.testimonials.map((item) => (
+              <TestimonialCard
+                poster={item.poster}
+                name={item.name}
+                designation={item.designation}
+                content={item.content}
+                objectPosition={item.object_position}
+              />
+            ))}
           </div>
         </div>
       </div>

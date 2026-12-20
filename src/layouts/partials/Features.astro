@@ -11,22 +11,21 @@ const { our_features } = Astro.props;
 
 <section class="section relative isolate overflow-hidden">
   <div class="container">
-    <div class="section-container">
-      <div class="section-intro">
-        {our_features.badge && (
-          <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-            {our_features.badge}
-          </p>
-        )}
-        <h2 class="title hasHighlight" set:html={our_features.title} />
-        {(our_features.subtitle || our_features.content) && (
-          <p class="subtitle mt-4">
-            {our_features.subtitle ?? our_features.content}
-          </p>
-        )}
-      </div>
+    <div class="section-intro">
+      {our_features.badge && (
+        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          {our_features.badge}
+        </p>
+      )}
+      <h2 class="title hasHighlight" set:html={our_features.title} />
+      {(our_features.subtitle || our_features.content) && (
+        <p class="subtitle mt-4">
+          {our_features.subtitle ?? our_features.content}
+        </p>
+      )}
+    </div>
       <div class="section-content">
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 border-t border-white/10">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 border-t border-white/10 liquid-glass-panel">
           {
             our_features.items.map((item) => (
               <FeatureCard
@@ -39,5 +38,4 @@ const { our_features } = Astro.props;
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>

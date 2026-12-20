@@ -32,7 +32,7 @@ const { pathname } = Astro.url;
     <input id="nav-toggle" type="checkbox" class="peer hidden" />
     <label
       for="nav-toggle"
-      class="order-3 cursor-pointer flex items-center lg:hidden text-white lg:order-1 bg-dark/10 backdrop-blur-lg size-12 rounded-xl justify-center"
+      class="order-3 cursor-pointer flex items-center lg:hidden text-white lg:order-1 liquid-glass-nav size-12 rounded-xl justify-center"
     >
       <svg
         id="show-button"
@@ -56,7 +56,7 @@ const { pathname } = Astro.url;
     <!-- /navbar toggler -->
     <ul
       id="nav-menu"
-      class="navbar-nav order-3 hidden peer-checked:flex peer-checked:flex-col lg:flex w-full py-6 max-lg:mt-5 lg:order-1 lg:w-auto lg:gap-x-2 lg:py-0 xl:gap-x-8 bg-body/95 lg:bg-dark/30 backdrop-blur-lg border border-white/10 rounded-2xl lg:rounded-full px-6"
+      class="navbar-nav order-3 hidden peer-checked:flex peer-checked:flex-col lg:flex w-full py-6 max-lg:mt-5 lg:order-1 lg:w-auto lg:gap-x-2 lg:py-0 xl:gap-x-8 liquid-glass-nav liquid-glass-nav-mobile rounded-2xl lg:rounded-full px-6"
     >
       {
         main.map((menu) => (
@@ -162,5 +162,5 @@ const { pathname } = Astro.url;
   </nav>
 
   <!-- expanded menu background -->
-  <div class="bg-dark/50 backdrop-blur-sm -z-10" id="nav-menu-bg"></div>
+  <div class="bg-dark/70 backdrop-blur-xl -z-10" id="nav-menu-bg"></div>
 </header>

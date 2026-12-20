@@ -4,7 +4,7 @@
 }
 
 .section-box {
-  @apply py-16 xl:py-38 my-10 xl:my-19 relative bg-light rounded-[36px] lg:rounded-[80px];
+  @apply py-16 xl:py-38 my-10 xl:my-19 relative rounded-[36px] lg:rounded-[80px] liquid-glass;
 }
 
 .section-ph {
@@ -56,7 +56,7 @@
   @apply inline-block;
 }
 .social-icons li a {
-  @apply flex size-11 items-center justify-center rounded-full bg-white/5 hover:bg-white/20 text-center leading-9 text-white text-lg transition-all duration-200;
+  @apply flex size-11 items-center justify-center rounded-full liquid-glass-chip text-center leading-9 text-white text-lg;
 }
 .social-icons li a svg {
   @apply size-5;
@@ -69,7 +69,7 @@
 
 /* notice */
 .notice {
-  @apply mb-6 rounded-lg border px-8 py-6;
+  @apply mb-6 rounded-2xl border px-8 py-6 liquid-glass;
 }
 .notice-head {
   @apply flex items-center;
@@ -109,11 +109,11 @@
 
 /* tab */
 .tab {
-  @apply overflow-hidden rounded-lg border border-border;
+  @apply overflow-hidden rounded-2xl liquid-glass-panel;
 }
 
 .tab-nav {
-  @apply flex border-b border-border bg-light;
+  @apply flex border-b border-white/10 bg-white/[0.03];
   @apply m-0!;
   @apply list-none!;
 }
@@ -137,7 +137,7 @@
 
 /* accordion */
 .accordion {
-  @apply overflow-hidden border-b border-white/10 bg-transparent transition-colors duration-200;
+  @apply overflow-hidden border-b border-white/10 last:border-b-0 bg-transparent transition-colors duration-200 liquid-glass-cell px-6 lg:px-8;
 }
 .accordion-header {
   @apply flex w-full cursor-pointer items-center text-left justify-between gap-4 py-6 text-base md:text-lg font-medium text-white/85 hover:text-white transition-colors;
@@ -169,7 +169,7 @@
   @apply fixed inset-0 z-40 hidden h-full w-full bg-black/40;
 }
 .modal-content {
-  @apply relative top-1/2 z-50 mx-auto max-w-[90%] -translate-y-1/2 rounded-lg bg-body p-8;
+  @apply relative top-1/2 z-50 mx-auto max-w-[90%] -translate-y-1/2 rounded-2xl liquid-glass-strong p-8;
 }
 .modal-close {
   @apply absolute right-3 top-3 h-8 w-8 rounded-full bg-light text-center leading-8 text-text-dark;
@@ -187,11 +187,11 @@
   @apply prose-img:max-w-full prose-img:rounded-2xl prose-img:border prose-img:border-white/10;
   @apply prose-strong:text-white prose-strong:font-semibold;
   @apply prose-hr:border-white/10;
-  @apply prose-pre:rounded-xl prose-pre:border prose-pre:border-white/10 prose-pre:bg-dark;
+  @apply prose-pre:rounded-xl prose-pre:liquid-glass-strong;
   @apply prose-li:text-white/65;
-  @apply prose-blockquote:rounded-none prose-blockquote:border-0 prose-blockquote:border-l-2 prose-blockquote:border-primary prose-blockquote:bg-white/[0.025] prose-blockquote:px-8 prose-blockquote:py-6 prose-blockquote:font-secondary prose-blockquote:text-xl md:prose-blockquote:text-2xl prose-blockquote:not-italic prose-blockquote:text-white/90;
-  @apply prose-table:relative prose-table:overflow-hidden prose-table:border prose-table:border-white/10;
-  @apply prose-thead:border-white/10 prose-thead:bg-white/[0.03];
+  @apply prose-blockquote:rounded-r-2xl prose-blockquote:border-0 prose-blockquote:border-l-2 prose-blockquote:border-primary prose-blockquote:liquid-glass-quote prose-blockquote:px-8 prose-blockquote:py-6 prose-blockquote:font-secondary prose-blockquote:text-xl md:prose-blockquote:text-2xl prose-blockquote:not-italic prose-blockquote:text-white/90;
+  @apply prose-table:relative prose-table:overflow-hidden prose-table:rounded-2xl prose-table:liquid-glass-panel;
+  @apply prose-thead:border-white/10 prose-thead:bg-white/[0.05];
   @apply prose-th:relative prose-th:z-10 prose-th:px-4 prose-th:py-4 prose-th:text-white prose-th:font-semibold;
   @apply prose-tr:border-white/10;
   @apply prose-td:relative prose-td:z-10 prose-td:px-4 prose-td:py-4 prose-td:text-white/65;
@@ -253,7 +253,7 @@ ul.green-tick-list {
 }
 
 .blob-message {
-  @apply bg-light/60 backdrop-blur-3xl py-13 rounded-t-full rounded-b-full text-center mx-auto px-20 border border-border -mb-5 text-h6 text-text-light;
+  @apply liquid-glass-strong py-13 rounded-t-full rounded-b-full text-center mx-auto px-20 -mb-5 text-h6 text-text-light;
   border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
 }
 

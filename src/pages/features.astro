@@ -82,27 +82,25 @@ const homepageData: Homepage = (
     featuresData.smart_platform.enable && (
       <section class="section relative isolate overflow-hidden">
         <div class="container">
-          <div class="section-container">
-            <div class="section-intro">
-              <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-                Platform
-              </p>
-              <h2
-                class="title hasHighlight"
-                set:html={markdownify(featuresData.smart_platform.title)}
-              />
-            </div>
-            <div class="section-content">
-              <div class="grid md:grid-cols-2 xl:grid-cols-3 grid-flow-dense border-t border-white/10">
-                {featuresData.smart_platform.cards.map((card: any) => (
-                  <ShowcaseCard
-                    title={card.title}
-                    subtitle={card.subtitle}
-                    image={card.image}
-                    classNames={card.classNames}
-                  />
-                ))}
-              </div>
+          <div class="section-intro">
+            <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+              Platform
+            </p>
+            <h2
+              class="title hasHighlight"
+              set:html={markdownify(featuresData.smart_platform.title)}
+            />
+          </div>
+          <div class="section-content">
+            <div class="grid md:grid-cols-2 xl:grid-cols-3 grid-flow-dense border-t border-white/10">
+              {featuresData.smart_platform.cards.map((card: any) => (
+                <ShowcaseCard
+                  title={card.title}
+                  subtitle={card.subtitle}
+                  image={card.image}
+                  classNames={card.classNames}
+                />
+              ))}
             </div>
           </div>
         </div>

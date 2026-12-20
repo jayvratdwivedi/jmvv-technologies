@@ -40,7 +40,7 @@
 }
 
 .nav-dropdown-list {
-  @apply bg-body border border-white/10 z-10 min-w-45 rounded-xl p-3 shadow-sm;
+  @apply liquid-glass-dropdown z-10 min-w-45 rounded-2xl p-3;
 }
 
 .nav-dropdown-item {

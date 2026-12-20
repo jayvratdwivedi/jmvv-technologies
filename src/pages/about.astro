@@ -203,9 +203,9 @@ const aboutData: About = about.data;
     aboutData.stats.enable && (
       <section class="section relative">
         <div class="container">
-          <div class="grid grid-cols-2 lg:grid-cols-4 border-y border-white/10">
+          <div class="grid grid-cols-2 lg:grid-cols-4 border-y border-white/10 liquid-glass-panel">
             {aboutData.stats.items.map((stat: any) => (
-              <div class="py-10 px-6 lg:px-8 border-b lg:border-b-0 odd:border-r lg:border-r lg:last:border-r-0 border-white/10 nth-last-[-n+2]:border-b-0">
+              <div class="py-10 px-6 lg:px-8 border-b lg:border-b-0 odd:border-r lg:border-r lg:last:border-r-0 border-white/10 nth-last-[-n+2]:border-b-0 liquid-glass-cell">
                 <div
                   class="text-3xl md:text-4xl lg:text-5xl font-semibold font-secondary tracking-tight text-white mb-2"
                   data-countup
@@ -230,28 +230,26 @@ const aboutData: About = about.data;
     aboutData.our_team.enable && (
       <section class="section relative isolate overflow-hidden">
         <div class="container">
-          <div class="section-container">
-            <div class="section-intro">
-              {aboutData.our_team.badge && (
-                <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-                  {aboutData.our_team.badge}
-                </p>
-              )}
-              <h2
-                class="title hasHighlight"
-                set:html={markdownify(aboutData.our_team.title)}
-              />
-            </div>
-            <div class="section-content">
-              <div class="grid grid-cols-2 lg:grid-cols-4 border-t border-white/10">
-                {aboutData.our_team.members.map((member: any) => (
-                  <TeamCard
-                    image={member.image}
-                    name={member.name}
-                    role={member.role}
-                  />
-                ))}
-              </div>
+          <div class="section-intro">
+            {aboutData.our_team.badge && (
+              <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+                {aboutData.our_team.badge}
+              </p>
+            )}
+            <h2
+              class="title hasHighlight"
+              set:html={markdownify(aboutData.our_team.title)}
+            />
+          </div>
+          <div class="section-content">
+            <div class="grid grid-cols-2 lg:grid-cols-4 border-t border-white/10">
+              {aboutData.our_team.members.map((member: any) => (
+                <TeamCard
+                  image={member.image}
+                  name={member.name}
+                  role={member.role}
+                />
+              ))}
             </div>
           </div>
         </div>
