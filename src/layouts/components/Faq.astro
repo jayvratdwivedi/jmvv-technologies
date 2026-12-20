@@ -10,28 +10,32 @@ if (!faqData.enable) return;
 
 <section class="section">
   <div class="container">
-    <div class="section-container grid lg:grid-cols-2">
-      <div class="section-intro max-lg:text-center">
-        <div class="sticky top-(--header-height)">
-          <h2 class="title lg:ml-0" set:html={faqData.title} />
-          <p class="subtitle lg:ml-0">{faqData.description}</p>
-          {
-            faqData.button && faqData.button.enable && faqData.button.link && (
-              <a href={faqData.button.link} class="btn btn-outline mt-9">
-                {faqData.button.label}
-              </a>
-            )
-          }
-        </div>
+    <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <div class="lg:sticky lg:top-28 self-start">
+        <p class="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          FAQ
+        </p>
+        <h2
+          class="hasHighlight text-h3-sm lg:text-h2 font-secondary font-semibold tracking-tight text-white"
+          set:html={faqData.title}
+        />
+        <p class="mt-5 max-w-md text-base leading-relaxed text-white/55">
+          {faqData.description}
+        </p>
+        {
+          faqData.button && faqData.button.enable && faqData.button.link && (
+            <a href={faqData.button.link} class="btn btn-outline mt-8">
+              {faqData.button.label}
+            </a>
+          )
+        }
       </div>
-      <div class="section-content">
-        <div class="space-y-4">
-          {
-            faqData.items.map((item) => (
-              <Accordion title={item.question} content={item.answer} />
-            ))
-          }
-        </div>
+      <div class="border-t border-white/10">
+        {
+          faqData.items.map((item) => (
+            <Accordion title={item.question} content={item.answer} />
+          ))
+        }
       </div>
     </div>
   </div>

@@ -11,16 +11,21 @@ import Base from "@/layouts/Base.astro";
         </div>
       </div>
 
-      <div class="row justify-center">
+      <div class="row justify-center relative z-10">
         <div class="sm:col-10 md:col-8 lg:col-6">
-          <span class="text-[8rem] block font-bold text-primary"> 404 </span>
-          <h1 class="h2 mb-4">Page not found</h1>
-          <div class="content">
-            <p>
-              The page you are looking for might have been removed, had its name
-              changed, or is temporarily unavailable.
-            </p>
-          </div>
+          <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            Error 404
+          </p>
+          <span class="text-[6rem] md:text-[8rem] leading-none block font-secondary font-semibold tracking-tight text-white">
+            404
+          </span>
+          <h1 class="text-h3 md:text-h2 font-secondary font-semibold tracking-tight text-white mt-4 mb-4">
+            Page not found
+          </h1>
+          <p class="text-base md:text-lg leading-relaxed text-white/55">
+            The page you are looking for might have been removed, had its name
+            changed, or is temporarily unavailable.
+          </p>
           <a href="/" class="btn btn-primary mt-8">Back to home</a>
         </div>
       </div>

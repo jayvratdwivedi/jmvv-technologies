@@ -14,6 +14,7 @@ const contactData: Contact = contact.data;
 
 <Base {...contactData}>
   <PageHeader
+    eyebrow="Contact"
     title={contactData.page_header!.title}
     subtitle={contactData.page_header!.subtitle}
   />
@@ -34,7 +35,7 @@ const contactData: Contact = contact.data;
             <h2 class="mt-3 text-2xl md:text-3xl font-secondary font-semibold text-white">
               Let's start a conversation.
             </h2>
-            <p class="mt-3 text-text leading-relaxed max-w-md">
+            <p class="mt-3 text-white/55 leading-relaxed max-w-md">
               Have a project in mind or need help with something?
               Reach out and let's explore how we can work together.
             </p>
@@ -67,7 +68,7 @@ const contactData: Contact = contact.data;
                       </div>
 
                       <div class="min-w-0 flex-1">
-                        <p class="text-xs uppercase tracking-wider text-text-dark mb-1">
+                        <p class="text-xs uppercase tracking-wider text-white/45 mb-1">
                           {item.title}
                         </p>
                         <p class="text-sm md:text-base text-white font-medium break-words">
@@ -96,7 +97,7 @@ const contactData: Contact = contact.data;
               <h3 class="text-xl font-secondary font-semibold text-white">
                 Send us a message
               </h3>
-              <p class="text-sm text-text mt-2">
+              <p class="text-sm text-white/55 mt-2">
                 Fill in the details below and we'll get back to you.
               </p>
             </div>
@@ -179,7 +180,7 @@ const contactData: Contact = contact.data;
               </div>
 
               <div class="pt-2 flex items-center justify-between gap-4">
-                <p class="text-xs text-text-dark">
+                <p class="text-xs text-white/45">
                   We typically respond within 1–2 business days.
                 </p>
 

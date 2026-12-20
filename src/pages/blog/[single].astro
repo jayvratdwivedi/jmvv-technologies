@@ -29,9 +29,14 @@ const relatedPosts = allPosts.filter((p) => p.id !== post.id).slice(0, 3);
   <!-- Blog Single Hero -->
   <section class="section-ph relative pb-10 lg:pb-14">
     <div class="container">
-      <div class="mx-auto max-w-246.25 text-center">
+      <div class="mx-auto max-w-246.25 text-center relative z-10">
+        {postData.tag && (
+          <p class="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            {postData.tag}
+          </p>
+        )}
         <h1
-          class="hasHighlight mb-8 text-h4-sm md:text-h1 leading-[1.1]"
+          class="hasHighlight mb-8 text-h4-sm md:text-h1 font-secondary font-semibold tracking-tight text-white leading-[1.1]"
           set:html={markdownify(postData.title)}
         />
 
@@ -46,36 +51,23 @@ const relatedPosts = allPosts.filter((p) => p.id !== post.id).slice(0, 3);
         </div>
 
         <div
-          class="mx-auto mt-6 flex max-w-140 flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm md:text-base text-text"
+          class="mx-auto mt-6 flex max-w-140 flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs md:text-sm text-white/45"
         >
-          <span class="inline-flex items-center gap-2">
+          <span class="inline-flex items-center gap-2 text-white/75">
             <ImageMod
               src={postData.author_image ?? "/images/blog/author-1.png"}
               width={24}
               height={24}
-              class="size-6 rounded-full"
+              class="size-6 rounded-full object-cover"
               alt={postData.author}
             />
             {postData.author}
           </span>
-          <span class="inline-flex items-center gap-2">
-            <i class="fa-regular fa-calendar-days text-xs" aria-hidden="true"
-            ></i>
-            {dateFormat(postData.date ?? new Date())}
-          </span>
-          {
-            postData.read_time && (
-              <span class="inline-flex items-center gap-2">
-                <i class="fa-regular fa-clock text-xs" aria-hidden="true" />
-                {postData.read_time}
-              </span>
-            )
-          }
+          <span>{dateFormat(postData.date ?? new Date())}</span>
+          {postData.read_time && <span>{postData.read_time}</span>}
         </div>
 
-        <hr
-          class="mt-8 h-px border-0 bg-linear-to-r from-transparent via-white/15 to-transparent"
-        />
+        <div class="mt-8 border-t border-white/10" />
       </div>
     </div>
 
@@ -120,13 +112,18 @@ const relatedPosts = allPosts.filter((p) => p.id !== post.id).slice(0, 3);
   <!-- Read More -->
   {
     relatedPosts.length > 0 && (
-      <section class="section pb-34">
-        <div class="container relative isolate">
-          <div class="mb-12 text-center">
-            <h2 class="text-h3-sm md:text-h2 capitalize">Read More Articles</h2>
+      <section class="section border-t border-white/10 pb-24">
+        <div class="container">
+          <div class="mb-12">
+            <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+              Keep reading
+            </p>
+            <h2 class="text-h3-sm md:text-h2 font-secondary font-semibold tracking-tight text-white capitalize">
+              Read More Articles
+            </h2>
           </div>
 
-          <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div class="grid md:grid-cols-2 xl:grid-cols-3 border-t border-white/10">
             {relatedPosts.map((relPost) => (
               <BlogCard
                 image={relPost.data.image ?? "/images/blog/post-1.png"}
@@ -142,8 +139,6 @@ const relatedPosts = allPosts.filter((p) => p.id !== post.id).slice(0, 3);
               />
             ))}
           </div>
-
-          <div class="pointer-events-none absolute left-1/2 top-1/2 -z-10 size-310.5 -translate-x-1/2 -translate-y-1/3 rounded-full bg-radial from-primary/16 from-0% to-transparent to-70% blur-2xl" />
         </div>
       </section>
     )

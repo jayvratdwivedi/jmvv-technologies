@@ -1,10 +1,8 @@
 ---
 import Base from "@/layouts/Base.astro";
-import Badge from "@/layouts/components/Badge.astro";
 import BrandsCarousel from "@/layouts/components/BrandsCarousel.astro";
 import CallToAction from "@/layouts/components/CallToAction.astro";
 import Faq from "@/layouts/components/Faq.astro";
-import GradientBlob from "@/layouts/components/GradientBlob.astro";
 import ImageMod from "@/layouts/components/ImageMod.astro";
 import OurStory from "@/layouts/components/OurStory.astro";
 import TeamCard from "@/layouts/components/TeamCard.astro";
@@ -22,16 +20,21 @@ const aboutData: About = about.data;
   <!-- Page Header -->
   <section class="section-ph pb-20 overflow-hidden">
     <div class="container">
-      <div class="lg:max-w-4xl mx-auto text-center">
+      <div class="lg:max-w-4xl mx-auto text-center relative z-10">
+        <p class="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          About Us
+        </p>
         <h1
-          class="hasHighlight mb-6"
+          class="hasHighlight mb-6 text-h3 lg:text-h1 font-secondary font-semibold tracking-tight text-white"
           set:html={markdownify(aboutData.page_header.title)}
         />
-        <p class="mb-5 text-lg text-text">{aboutData.page_header.subtitle}</p>
+        <p class="mb-5 text-base md:text-lg leading-relaxed text-white/55 lg:max-w-2xl mx-auto">
+          {aboutData.page_header.subtitle}
+        </p>
         <ImageMod
           src={aboutData.page_header.image}
           alt="Team collaboration meeting"
-          class="w-full h-auto object-cover aspect-video lg:aspect-1000/520 rounded-3xl mt-20"
+          class="w-full h-auto object-cover aspect-video lg:aspect-1000/520 rounded-2xl border border-white/10 mt-16"
         />
       </div>
       <div
@@ -200,23 +203,20 @@ const aboutData: About = about.data;
     aboutData.stats.enable && (
       <section class="section relative">
         <div class="container">
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+          <div class="grid grid-cols-2 lg:grid-cols-4 border-y border-white/10">
             {aboutData.stats.items.map((stat: any) => (
-              <div class="text-center p-8 lg:p-10 lg:py-26 rounded-2xl bg-primary/10">
+              <div class="py-10 px-6 lg:px-8 border-b lg:border-b-0 odd:border-r lg:border-r lg:last:border-r-0 border-white/10 nth-last-[-n+2]:border-b-0">
                 <div
-                  class="text-h2 lg:text-h1 leading-none font-bold font-secondary text-white mb-4"
+                  class="text-3xl md:text-4xl lg:text-5xl font-semibold font-secondary tracking-tight text-white mb-2"
                   data-countup
                   data-countup-value={stat.value}
                 >
                   {stat.value}
                 </div>
-                <p class="text-text text-h6">{stat.label}</p>
+                <p class="text-sm text-white/45">{stat.label}</p>
               </div>
             ))}
           </div>
-        </div>
-        <div class="-translate-y-140">
-          <GradientBlob />
         </div>
       </section>
     )
@@ -231,15 +231,19 @@ const aboutData: About = about.data;
       <section class="section relative isolate overflow-hidden">
         <div class="container">
           <div class="section-container">
-            <div class="section-intro centralize">
-              <Badge title={aboutData.our_team.badge} />
+            <div class="section-intro">
+              {aboutData.our_team.badge && (
+                <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+                  {aboutData.our_team.badge}
+                </p>
+              )}
               <h2
                 class="title hasHighlight"
                 set:html={markdownify(aboutData.our_team.title)}
               />
             </div>
             <div class="section-content">
-              <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="grid grid-cols-2 lg:grid-cols-4 border-t border-white/10">
                 {aboutData.our_team.members.map((member: any) => (
                   <TeamCard
                     image={member.image}

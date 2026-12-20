@@ -24,43 +24,33 @@ const {
 } = Astro.props;
 ---
 
-<article class="flex flex-col justify-between">
-  <ImageMod
-    src={image}
-    alt={imageAlt}
-    width={600}
-    height={310}
-    class="w-full min-h-77.5 object-cover rounded-2xl mb-2.5"
-  />
-  <div
-    class={`rounded-2xl overflow-hidden bg-text-light/5 p-6 h-full flex flex-col justify-between ${cardClass}`}
-  >
-    <div>
-      <a href={href} class="hover:text-primary! hover:underline">
-        <h3 class="mb-3 text-h5-sm text-white">{title}</h3>
-      </a>
-      <p class="mb-5 text-sm leading-6 text-text">{description}</p>
-    </div>
-    <div>
-      <hr
-        class="mb-4 h-px border-0 bg-linear-to-r from-transparent via-white/10 to-transparent"
+<article class={`flex flex-col justify-between border-b border-white/10 p-6 md:border-r xl:nth-[3n]:border-r-0 md:max-xl:even:border-r-0 transition-colors hover:bg-white/[0.02] ${cardClass}`}>
+  <div>
+    <ImageMod
+      src={image}
+      alt={imageAlt}
+      width={600}
+      height={310}
+      class="w-full min-h-60 object-cover rounded-xl border border-white/10 mb-6"
+    />
+    <a href={href} class="hover:text-primary transition-colors">
+      <h3 class="mb-3 text-xl font-secondary font-semibold tracking-tight text-white hover:text-primary transition-colors">
+        {title}
+      </h3>
+    </a>
+    <p class="mb-6 text-sm leading-7 text-white/55">{description}</p>
+  </div>
+  <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-2 text-xs text-white/45">
+    <span class="inline-flex items-center gap-2 text-white/70">
+      <ImageMod
+        src={authorImage}
+        width={20}
+        height={20}
+        class="size-5 rounded-full object-cover"
+        alt={authorName}
       />
-      <div class="flex items-center justify-between gap-2 text-sm text-text">
-        <span class="inline-flex items-center gap-2">
-          <ImageMod
-            src={authorImage}
-            width={20}
-            height={20}
-            class="size-5 rounded-full"
-            alt={authorName}
-          />
-          {authorName}
-        </span>
-        <span class="inline-flex items-center gap-2">
-          <i class="fa-regular fa-calendar-days text-xs" aria-hidden="true"></i>
-          {date}
-        </span>
-      </div>
-    </div>
+      {authorName}
+    </span>
+    <span>{date}</span>
   </div>
 </article>

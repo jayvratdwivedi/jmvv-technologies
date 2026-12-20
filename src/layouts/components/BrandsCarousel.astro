@@ -12,14 +12,17 @@ const brandUrls = brandsData.images.map((img) => img.src);
   brandsData.enable && (
     <section class="section-sm pt-16 xl:pt-20">
       <div class="container">
-        <div class="text-center mb-10">
-          <h2 class="title hasHighlight" set:html={brandsData.title} />
+        <div class="text-center mb-12">
+          <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            Partners
+          </p>
+          <h2 class="hasHighlight text-h3-sm lg:text-h2 font-secondary font-semibold tracking-tight text-white" set:html={brandsData.title} />
           {brandsData.subtitle && (
-            <p class="text-text-light text-base mt-4" set:html={brandsData.subtitle} />
+            <p class="text-white/50 text-base mt-4 max-w-2xl mx-auto" set:html={brandsData.subtitle} />
           )}
         </div>
         <div
-          class="flex gap-10 xl:gap-x-16 flex-wrap justify-center items-center [&>img]:lg:h-8"
+          class="flex gap-10 xl:gap-x-16 flex-wrap justify-center items-center py-8 border-y border-white/10 [&>img]:lg:h-8"
           data-trusted-brands-images={JSON.stringify(brandUrls)}
         >
           {/* <!-- Handled by script: main.js updateTrustedPartners() --> */}

@@ -1,19 +1,33 @@
 ---
 interface Props {
   title: string;
-  subtitle: string;
+  subtitle?: string;
+  eyebrow?: string;
 }
-const { title, subtitle } = Astro.props;
+const { title, subtitle, eyebrow } = Astro.props;
 ---
 
-<section class="section-ph pb-28 mb-0 overflow-hidden">
+<section class="section-ph pb-20 lg:pb-24 mb-0 overflow-hidden">
   <div class="container">
-    <div class="lg:max-w-3xl mx-auto text-center">
-      <h1 class="hasHighlight mb-6" set:html={title} />
-      <p class="mb-5 text-lg" set:html={subtitle} />
-      <div class="absolute inset-0 h-full w-full overflow-hidden -z-10">
-        <canvas class="heroSporeCanvas w-full opacity-70"></canvas>
-      </div>
+    <div class="lg:max-w-4xl mx-auto text-center relative z-10">
+      {eyebrow && (
+        <p class="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          {eyebrow}
+        </p>
+      )}
+      <h1
+        class="hasHighlight mb-6 text-h3 lg:text-h1 font-secondary font-semibold tracking-tight text-white"
+        set:html={title}
+      />
+      {subtitle && (
+        <p
+          class="mb-2 text-base md:text-lg leading-relaxed text-white/55 lg:max-w-2xl mx-auto"
+          set:html={subtitle}
+        />
+      )}
+    </div>
+    <div class="absolute inset-0 h-full w-full overflow-hidden -z-10">
+      <canvas class="heroSporeCanvas w-full opacity-70"></canvas>
     </div>
     <div
       class="absolute left-1/2 top-0 -translate-y-1/2 -translate-x-1/2 size-160 xl:size-300 -z-20 blur-2xl"
@@ -163,3 +177,6 @@ const { title, subtitle } = Astro.props;
     </div>
   </div>
 </section>
+<hr
+  class="h-px bg-linear-to-r from-transparent from-10% via-white/50 to-90% to-transparent border-0"
+/>

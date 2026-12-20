@@ -10,17 +10,24 @@ if (!whyUsData.enable) return;
 <section class="section relative isolate overflow-hidden">
   <div class="container">
     <div class="section-container">
-      <div class="section-intro centralize">
+      <div class="section-intro">
+        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          Why choose us
+        </p>
         <h2 class="title hasHighlight" set:html={whyUsData.title} />
-        <p class="subtitle">{whyUsData.subtitle}</p>
+        <p class="subtitle mt-4">{whyUsData.subtitle}</p>
       </div>
       <div class="section-content">
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 border-t border-white/10">
           {whyUsData.items.map((item) => (
-            <div class="bg-border border border-border rounded-2xl p-8 xl:p-10 flex flex-col h-full">
-              <span class="text-secondary font-bold text-lg mb-4 block">{item.number}</span>
-              <h3 class="text-h5-sm font-bold font-secondary mb-4">{item.title}</h3>
-              <p>{item.description}</p>
+            <div class="border-b border-white/10 p-6 lg:p-8 sm:border-r lg:nth-[3n]:border-r-0 sm:max-lg:even:border-r-0 flex flex-col h-full transition-colors hover:bg-white/[0.02]">
+              <span class="text-xs font-semibold tracking-widest text-primary mb-6 block">
+                {item.number}
+              </span>
+              <h3 class="text-xl font-secondary font-semibold tracking-tight text-white mb-3">
+                {item.title}
+              </h3>
+              <p class="text-sm leading-7 text-white/55">{item.description}</p>
             </div>
           ))}
         </div>

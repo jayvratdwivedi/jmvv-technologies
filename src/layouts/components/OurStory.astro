@@ -12,61 +12,66 @@ if (!ourStoryData.enable) return;
   <div class="container">
     <div class="section-container">
       <div class="section-intro centralize">
+        <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          {ourStoryData.badge ?? "Our Story"}
+        </p>
         <h2
           class="title hasHighlight lg:col-8 mx-auto"
           set:html={ourStoryData.title}
         />
       </div>
       <div class="section-content">
-        <hr
-          class="h-px bg-linear-to-r from-transparent from-3% via-white/40 to-97% to-transparent border-0"
-        />
-        <div class="relative max-w-220 mx-auto">
-          <div class="p-6 py-20 xl:px-15 border-x border-text/10">
-            <div
-              class="flex flex-col items-center text-center lg:max-w-3xl mx-auto"
-            >
+        <div class="border-y border-white/10">
+          <div class="max-w-3xl mx-auto py-16 lg:py-20 lg:px-12 lg:border-x border-white/10">
+            <div class="flex flex-col items-center text-center">
               <div>
                 <ImageMod
-                  width={211}
-                  height={211}
-                  class="size-52 rounded-full mb-7"
+                  width={160}
+                  height={160}
+                  class="size-36 rounded-full border border-white/10 object-cover mb-6 mx-auto"
                   src={ourStoryData.ceo.image}
                   alt={ourStoryData.ceo.name}
                 />
-                <p class="text-white font-semibold">
+                <p class="text-white font-semibold font-secondary text-lg">
                   {ourStoryData.ceo.name}
                 </p>
-                <p class="text-text-dark text-sm">{ourStoryData.ceo.role}</p>
+                <p class="text-xs uppercase tracking-[0.2em] text-white/45 mt-1">
+                  {ourStoryData.ceo.role}
+                </p>
               </div>
-              <div class="text-h6 mt-12 mb-17 text-left mx-auto">
+              <div class="text-base md:text-lg leading-relaxed text-white/75 mt-12 mb-14 text-left space-y-4">
                 <div set:html={ourStoryData.letter} />
               </div>
 
               {
                 ourStoryData.letter_points &&
                   ourStoryData.letter_points.length > 0 && (
-                    <>
-                      <div class="text-h6 text-white font-semibold text-center mb-7">
+                    <div class="w-full text-left">
+                      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-4">
                         {ourStoryData.letter_points_title ??
-                          "Here's how we do it:"}
-                      </div>
-                      <div class="flex flex-col gap-y-7 relative vertical-bg-line ">
-                        {ourStoryData.letter_points.map((point) => (
-                          <div class="bg-linear-to-tl from-border to-body border border-border px-8 w-full py-2.5 rounded-full flex items-center justify-center relative z-10 gap-x-2">
-                            <span class="font-semibold text-white text-lg">
+                          "Here's how we do it"}
+                      </p>
+                      <div class="border-t border-white/10">
+                        {ourStoryData.letter_points.map((point, index) => (
+                          <div class="flex items-start gap-4 border-b border-white/10 py-4">
+                            <span class="text-xs font-semibold tracking-widest text-primary/80 mt-1 shrink-0">
+                              {String(index + 1).padStart(2, "0")}
+                            </span>
+                            <span class="text-base font-medium text-white/85">
                               {point}
                             </span>
                           </div>
                         ))}
                       </div>
-                    </>
+                    </div>
                   )
               }
 
               {
                 ourStoryData.closing_content && (
-                  <p class="mt-15 text-h6">{ourStoryData.closing_content}</p>
+                  <p class="mt-12 text-base md:text-lg leading-relaxed text-white/75 text-left w-full">
+                    {ourStoryData.closing_content}
+                  </p>
                 )
               }
 
@@ -77,7 +82,7 @@ if (!ourStoryData.enable) return;
                     <div class="mt-12 flex justify-center">
                       <a
                         href={ourStoryData.button.link}
-                        class="btn btn-primary py-4"
+                        class="btn btn-primary"
                       >
                         {ourStoryData.button.label}
                       </a>
@@ -86,35 +91,8 @@ if (!ourStoryData.enable) return;
               }
             </div>
           </div>
-          <div
-            class="size-2 bg-white absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2"
-          >
-          </div>
-          <div
-            class="size-2 bg-white absolute right-0 top-0 translate-x-1/2 -translate-y-1/2"
-          >
-          </div>
-          <div
-            class="size-2 bg-white absolute left-0 bottom-0 -translate-x-1/2 translate-y-1/2"
-          >
-          </div>
-          <div
-            class="size-2 bg-white absolute right-0 bottom-0 translate-x-1/2 translate-y-1/2"
-          >
-          </div>
         </div>
-        <hr
-          class="h-px bg-linear-to-r from-transparent from-3% via-white/40 to-97% to-transparent border-0"
-        />
       </div>
-    </div>
-  </div>
-  <div
-    class="absolute inset-0 grid place-items-center size-full -z-10 translate-y-10"
-  >
-    <div
-      class="size-180 xl:size-300 bg-radial from-primary/40 to-transparent from-0% to-70% rounded-full"
-    >
     </div>
   </div>
 </section>

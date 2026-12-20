@@ -1,9 +1,9 @@
 .btn {
-  @apply inline-block rounded-full px-8 py-3 font-normal capitalize transition cursor-pointer select-none;
+  @apply inline-block rounded-full px-7 py-3 text-sm font-medium tracking-wide transition cursor-pointer select-none;
 }
 
 .btn-sm {
-  @apply rounded-sm px-4 py-1.5 text-sm cursor-pointer select-none;
+  @apply rounded-full px-5 py-2 text-sm cursor-pointer select-none;
 }
 
 .btn-primary {
@@ -15,18 +15,18 @@
   );
 
   &:hover {
-    @apply brightness-125;
+    @apply brightness-115;
     transition: all 0.3s ease;
-    box-shadow: 0px 0px 20px var(--color-primary-light);
+    box-shadow: 0px 0px 20px color-mix(in srgb, var(--color-primary-light) 60%, transparent);
   }
 }
 .btn-outline-primary {
-  @apply border-[1.5px] border-primary text-primary;
+  @apply border border-primary text-primary hover:bg-primary hover:text-white transition-all duration-300;
 }
 
 .btn-outline {
-  @apply border-[1.5px] border-text text-text-light hover:bg-primary hover:border-primary bg-transparent hover:text-white transition-all duration-300;
+  @apply border border-white/20 text-white hover:bg-primary hover:border-primary bg-transparent hover:text-white transition-all duration-300;
 }
 .btn-outline:hover {
-  box-shadow: 0px 0px 15px var(--color-primary);
+  box-shadow: 0px 0px 15px color-mix(in srgb, var(--color-primary) 60%, transparent);
 }

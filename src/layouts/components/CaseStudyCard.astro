@@ -14,50 +14,56 @@ const { image, logo, company, badge, title, description, stats, href } =
   Astro.props;
 ---
 
-<div class="grid lg:grid-cols-2 gap-4">
-  <div class="relative overflow-hidden rounded-2xl min-h-80 bg-light">
+<div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-stretch border-b border-white/10 py-12 first:pt-0 last:border-b-0">
+  <div class="relative overflow-hidden rounded-2xl border border-white/10 min-h-80 bg-dark">
     <ImageMod
       src={image}
       alt={title}
       class="absolute inset-0 w-full h-full object-cover"
     />
     <div
-      class="absolute inset-0 bg-linear-to-t from-dark/80 via-transparent to-transparent"
+      class="absolute inset-0 bg-linear-to-t from-dark/85 via-transparent to-transparent"
     >
     </div>
-    <div class="absolute bottom-0 left-0 p-8">
-      <ImageMod src={logo} alt={company} class="h-8 mb-4 brightness-0 invert" />
+    <div class="absolute bottom-0 left-0 p-7">
+      <ImageMod src={logo} alt={company} class="h-7 brightness-0 invert" />
     </div>
   </div>
-  <div class="p-8 xl:p-10 rounded-2xl bg-light border border-border">
-    <div
-      class="px-4 py-1.5 bg-white max-w-min text-dark rounded-lg text-sm font-medium mb-12"
-    >
-      {badge}
+  <div class="flex flex-col justify-between py-2">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-4">
+        {badge}
+      </p>
+      <h3 class="text-h4 font-secondary font-semibold tracking-tight text-white mb-4 hover:text-primary transition-colors duration-200">
+        <a href={href}>{title}</a>
+      </h3>
+      <p class="text-base leading-relaxed text-white/55">{description}</p>
     </div>
-    <h3
-      class="text-h4 font-bold text-white mt-4 mb-3 hover:text-primary transition-colors duration-200"
-    >
-      <a href={href}>{title}</a>
-    </h3>
-    <p class="text-text-dark text-lg">{description}</p>
-    {
-      stats && stats.length > 0 && (
-        <div class="flex items-center justify-between gap-8 mt-20">
-          {stats.slice(0, 2).map((stat) => (
-            <div class="flex flex-col">
-              <div
-                class="text-h3 font-bold font-secondary text-white"
-                data-countup
-                data-countup-value={stat.value}
-              >
-                {stat.value}
+    <div class="mt-10">
+      {
+        stats && stats.length > 0 && (
+          <div class="grid grid-cols-2 gap-6 border-t border-white/10 pt-6 mb-6">
+            {stats.slice(0, 2).map((stat) => (
+              <div class="flex flex-col">
+                <div
+                  class="text-2xl md:text-3xl font-semibold font-secondary tracking-tight text-white"
+                  data-countup
+                  data-countup-value={stat.value}
+                >
+                  {stat.value}
+                </div>
+                <p class="mt-1 text-xs text-white/45">{stat.label}</p>
               </div>
-              <p class="text-sm text-text tracking-wide">{stat.label}</p>
-            </div>
-          ))}
-        </div>
-      )
-    }
+            ))}
+          </div>
+        )
+      }
+      <a
+        href={href}
+        class="inline-block text-sm font-medium text-primary hover:text-primary-light transition-colors"
+      >
+        Read case study <span aria-hidden="true">→</span>
+      </a>
+    </div>
   </div>
 </div>

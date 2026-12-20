@@ -1,5 +1,4 @@
 ---
-import Badge from "./Badge.astro";
 import { getListPage } from "@/lib/contentParser.astro";
 import type { CtaSection } from "@/types";
 
@@ -8,15 +7,22 @@ const ctaData: CtaSection = ctaEntry.data;
 if (!ctaData.enable) return;
 ---
 
-<section class="section">
-  <div
-    class="container bg-light py-20 rounded-4xl relative overflow-hidden isolate"
-  >
-    <div class="section-container">
-      <div class="section-intro centralize">
-        <Badge title={ctaData.badge ? ctaData.badge : ""} />
-        <h2 class="title hasHighlight lg:col-7" set:html={ctaData.title} />
-        <p class="subtitle text-h6-sm lg:col-6">{ctaData.description}</p>
+<section class="section relative overflow-hidden">
+  <div class="container">
+    <div class="relative border-y border-white/10 py-20 lg:py-24 overflow-hidden isolate">
+      <div class="relative z-10 flex flex-col items-center text-center max-w-3xl mx-auto">
+        {ctaData.badge && (
+          <p class="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            {ctaData.badge}
+          </p>
+        )}
+        <h2
+          class="hasHighlight text-h3-sm lg:text-h2 font-secondary font-semibold tracking-tight text-white"
+          set:html={ctaData.title}
+        />
+        <p class="mt-5 max-w-xl text-base md:text-lg leading-relaxed text-white/55">
+          {ctaData.description}
+        </p>
         {
           ctaData.button && ctaData.button.enable && ctaData.button.link && (
             <a href={ctaData.button.link} class="btn btn-primary mt-9">
@@ -25,14 +31,9 @@ if (!ctaData.enable) return;
           )
         }
       </div>
-    </div>
-    <div
-      class="absolute bottom-0 right-0 size-120 xl:size-280 blur-2xl translate-x-2/5 translate-y-1/2 -z-10"
-      style="background: radial-gradient(circle, color-mix(in srgb, var(--color-primary) 60%, white) 0%, var(--color-primary) 10%, transparent 60%);"
-    >
-    </div>
-    <div class="absolute top-1/2 -translate-y-1/2 h-1/2 w-full overflow-hidden">
-      <canvas class="heroSporeCanvas w-full"></canvas>
+      <div class="absolute inset-0 -z-10 overflow-hidden opacity-60 pointer-events-none">
+        <canvas class="heroSporeCanvas w-full"></canvas>
+      </div>
     </div>
   </div>
 </section>

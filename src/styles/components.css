@@ -24,14 +24,18 @@
     @apply mb-4;
   }
   .title {
-    @apply text-h3 lg:text-h2 mb-2 lg:col-10 mx-auto;
+    @apply text-h3-sm lg:text-h2 font-secondary font-semibold tracking-tight text-white mb-2;
   }
   .subtitle {
-    @apply text-lg text-text lg:col-7 mx-auto;
+    @apply text-base md:text-lg text-white/55 leading-relaxed lg:col-7;
   }
 }
 .section-intro.centralize {
-  @apply text-center flex flex-col items-center gap-y-5;
+  @apply text-center flex flex-col items-center gap-y-4;
+  .title,
+  .subtitle {
+    @apply mx-auto;
+  }
 }
 .section-content {
   @apply mb-0;
@@ -133,28 +137,28 @@
 
 /* accordion */
 .accordion {
-  @apply mb-6 overflow-hidden rounded-2xl border border-border bg-white/5;
+  @apply overflow-hidden border-b border-white/10 bg-transparent transition-colors duration-200;
 }
 .accordion-header {
-  @apply flex w-full cursor-pointer items-center text-left justify-between pl-8 pr-4 py-4 text-lg text-text-dark border-b border-transparent;
+  @apply flex w-full cursor-pointer items-center text-left justify-between gap-4 py-6 text-base md:text-lg font-medium text-white/85 hover:text-white transition-colors;
 }
 .accordion-icon {
-  @apply size-6.5 -rotate-90 transition-transform duration-200 p-1.5 bg-white/5 rounded-full;
+  @apply size-6 shrink-0 -rotate-90 transition-transform duration-200 p-1.5 border border-white/15 rounded-full;
 }
 .accordion-content {
-  @apply max-h-0 overflow-hidden px-8 py-0 text-text;
+  @apply max-h-0 overflow-hidden py-0 text-sm md:text-base leading-7 text-white/55 transition-all duration-300;
 }
 .accordion.active .accordion-header {
-  @apply text-white border-border;
+  @apply text-white;
 }
 .accordion.active .accordion-icon {
-  @apply rotate-0;
+  @apply rotate-0 border-primary/50;
   & .accordion-icon-vertical-line {
     @apply hidden;
   }
 }
 .accordion.active .accordion-content {
-  @apply max-h-screen py-5;
+  @apply max-h-screen pb-6;
 }
 
 /* modal */
@@ -173,24 +177,24 @@
 
 /* content style */
 .content {
-  @apply prose max-w-none;
-  @apply prose-headings:mb-[.3em] prose-headings:mt-[.6em] prose-headings:text-white;
+  @apply prose max-w-none font-primary;
+  @apply prose-headings:mb-[.4em] prose-headings:mt-[1em] prose-headings:font-secondary prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-white;
   @apply prose-h1:text-h1-sm md:prose-h1:text-h1;
   @apply prose-h2:text-h2-sm md:prose-h2:text-h2;
   @apply prose-h3:text-h3-sm md:prose-h3:text-h3;
-  @apply prose-p:text-h6-sm prose-p:text-text;
-  @apply prose-a:text-text prose-a:[&.btn]:no-underline;
-  @apply prose-img:max-w-full prose-img:rounded;
-  @apply prose-strong:text-text-dark;
-  @apply prose-hr:border-border;
-  @apply prose-pre:rounded-lg prose-pre:bg-dark;
-  @apply prose-li:text-text;
-  @apply prose-blockquote:rounded-lg prose-blockquote:border prose-blockquote:border-l-[10px] prose-blockquote:border-primary prose-blockquote:bg-light prose-blockquote:px-8 prose-blockquote:py-10 prose-blockquote:font-secondary prose-blockquote:text-2xl prose-blockquote:not-italic prose-blockquote:text-text-dark;
-  @apply prose-table:relative prose-table:overflow-hidden prose-table:rounded-lg prose-table:before:absolute prose-table:before:left-0 prose-table:before:top-0 prose-table:before:h-full prose-table:before:w-full prose-table:before:rounded-[inherit] prose-table:before:border prose-table:before:border-border prose-table:before:content-[""];
-  @apply prose-thead:border-border prose-thead:bg-light;
-  @apply prose-th:relative prose-th:z-10 prose-th:px-4 prose-th:py-[18px] prose-th:text-text;
-  @apply prose-tr:border-border;
-  @apply prose-td:relative prose-td:z-10 prose-td:px-3 prose-td:py-[18px] prose-td:text-text-dark;
+  @apply prose-p:text-base md:prose-p:text-h6-sm prose-p:leading-relaxed prose-p:text-white/65;
+  @apply prose-a:text-primary prose-a:hover:text-primary-light prose-a:[&.btn]:no-underline prose-a:[&.btn]:text-white;
+  @apply prose-img:max-w-full prose-img:rounded-2xl prose-img:border prose-img:border-white/10;
+  @apply prose-strong:text-white prose-strong:font-semibold;
+  @apply prose-hr:border-white/10;
+  @apply prose-pre:rounded-xl prose-pre:border prose-pre:border-white/10 prose-pre:bg-dark;
+  @apply prose-li:text-white/65;
+  @apply prose-blockquote:rounded-none prose-blockquote:border-0 prose-blockquote:border-l-2 prose-blockquote:border-primary prose-blockquote:bg-white/[0.025] prose-blockquote:px-8 prose-blockquote:py-6 prose-blockquote:font-secondary prose-blockquote:text-xl md:prose-blockquote:text-2xl prose-blockquote:not-italic prose-blockquote:text-white/90;
+  @apply prose-table:relative prose-table:overflow-hidden prose-table:border prose-table:border-white/10;
+  @apply prose-thead:border-white/10 prose-thead:bg-white/[0.03];
+  @apply prose-th:relative prose-th:z-10 prose-th:px-4 prose-th:py-4 prose-th:text-white prose-th:font-semibold;
+  @apply prose-tr:border-white/10;
+  @apply prose-td:relative prose-td:z-10 prose-td:px-4 prose-td:py-4 prose-td:text-white/65;
 }
 
 /* Features Line Through */
@@ -269,9 +273,9 @@ ul.green-tick-list {
 
 /* Footer */
 .footer-label {
-  @apply text-white text-h6 font-semibold mb-11;
+  @apply text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-6;
 }
 
 .footer-link {
-  @apply text-text hover:text-white transition-colors duration-200;
+  @apply text-sm text-white/55 hover:text-white transition-colors duration-200;
 }

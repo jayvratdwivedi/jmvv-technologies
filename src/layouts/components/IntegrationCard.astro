@@ -9,13 +9,11 @@ interface Props {
 const { icon, title, class:iconClass } = Astro.props;
 ---
 
-<div
-  class="p-6 xl:p-8 rounded-2xl bg-light border border-border group hover:border-primary/30 transition-all duration-300 text-center"
->
-  <div
-    class="mb-4 size-14 mx-auto rounded-xl bg-white/5 grid place-items-center"
-  >
-    <DynamicIcon icon={icon} className={`text-3xl ${iconClass}`} />
+<div class="p-6 lg:p-8 border-b border-white/10 max-md:odd:border-r md:max-xl:border-r md:max-xl:nth-[3n]:border-r-0 xl:border-r xl:nth-[4n]:border-r-0 group hover:bg-white/[0.025] transition-colors duration-300 text-center">
+  <div class="mb-5 size-12 mx-auto rounded-lg border border-white/10 bg-white/[0.03] grid place-items-center group-hover:border-primary/40 transition-colors">
+    <DynamicIcon icon={icon} className={`text-2xl ${iconClass}`} />
   </div>
-  <h3 class="text-h6 font-semibold text-white">{title}</h3>
+  <h3 class="text-base font-secondary font-semibold tracking-tight text-white">
+    {title}
+  </h3>
 </div>

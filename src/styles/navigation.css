@@ -24,7 +24,11 @@
 }
 
 .nav-link {
-  @apply text-white hover:text-primary block p-3 cursor-pointer font-normal transition lg:px-2 lg:py-3;
+  @apply text-sm font-medium text-white/75 hover:text-white block p-3 cursor-pointer transition lg:px-2 lg:py-3;
+}
+
+.nav-link.active {
+  @apply text-white;
 }
 
 .nav-dropdown {
@@ -36,7 +40,7 @@
 }
 
 .nav-dropdown-list {
-  @apply bg-body  z-10 min-w-45 rounded p-4 shadow-sm;
+  @apply bg-body border border-white/10 z-10 min-w-45 rounded-xl p-3 shadow-sm;
 }
 
 .nav-dropdown-item {
@@ -44,5 +48,5 @@
 }
 
 .nav-dropdown-link {
-  @apply text-text-dark hover:text-primary   block py-1 font-semibold transition;
+  @apply text-sm text-white/60 hover:text-white block py-1 font-medium transition;
 }

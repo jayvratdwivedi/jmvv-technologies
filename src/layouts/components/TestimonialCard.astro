@@ -9,10 +9,10 @@ interface Props {
 const { poster, content, name, designation, video } = Astro.props;
 ---
 
-<div>
+<div class="border-b border-white/10 py-8 md:px-6 md:border-r xl:nth-[3n]:border-r-0 md:max-xl:even:border-r-0 first:md:pl-0 flex flex-col justify-between">
   <div
     data-testimonial-video
-    class="relative w-full max-w-280 mx-auto rounded-[30px] corner-squircle overflow-hidden"
+    class="relative w-full rounded-2xl border border-white/10 overflow-hidden bg-dark"
   >
     <video
       class="w-full aspect-video object-cover"
@@ -28,14 +28,13 @@ const { poster, content, name, designation, video } = Astro.props;
       Your browser does not support the video tag.
     </video>
   </div>
-  <div class="p-7 rounded-[30px] mt-2.5 corner-squircle bg-light/60">
-    <p class="text-text-light text-h6 text-center">
-      {content}
+  <div class="pt-6 flex flex-col flex-1 justify-between">
+    <p class="text-base leading-relaxed text-white/80">
+      “{content}”
     </p>
-    <hr class="opacity-20 my-10" />
-    <div class="text-center">
-      <p class="text-text-light font-semibold">{name}</p>
-      <p class="text-text-dark/60 text-sm">{designation}</p>
+    <div class="mt-6 pt-5 border-t border-white/10">
+      <p class="text-sm font-semibold text-white">{name}</p>
+      <p class="mt-1 text-xs text-white/45">{designation}</p>
     </div>
   </div>
 </div>
