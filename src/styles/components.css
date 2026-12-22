@@ -67,6 +67,14 @@
   @apply text-primary-light;
 }
 
+/* full-bleed white band (homepage "What we do") */
+.home-white-band {
+  @apply bg-white;
+  strong {
+    @apply text-primary;
+  }
+}
+
 /* notice */
 .notice {
   @apply mb-6 rounded-2xl border px-8 py-6 liquid-glass;
