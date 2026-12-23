@@ -1,25 +1,31 @@
 ---
 import ImageMod from "@/layouts/components/ImageMod.astro";
 interface Props {
-  logo: string;
+  logo?: string;
   title: string;
   description?: string;
   link?: string;
   list?: string[];
+  variant?: 'dark' | 'light';
 }
-const { logo, title, description, link, list } = Astro.props;
+const { logo, title, description, link, list, variant = 'dark' } = Astro.props;
+
+const text = variant === 'light' ? 'text-slate-800' : 'text-white';
+const desc = variant === 'light' ? 'text-slate-600' : 'text-white/55';
+const icon = variant === 'light' ? 'text-slate-900' : 'text-white';
+
 ---
 
 <div>
-  <ImageMod src={logo} alt={`${title} icon`} class="mb-6" />
-  <h3 class="text-xl font-secondary font-semibold tracking-tight text-white">
+  {logo && <ImageMod src={logo} alt={`${title} icon`} class={`mb-6 ${icon}`} />}
+  <h3 class={`text-xl font-secondary font-semibold tracking-tight ${text}`}>
     {title}
   </h3>
   {description && (
-    <p class="mt-3 mb-6 text-sm leading-7 text-white/55">{description}</p>
+    <p class={`mt-3 mb-6 text-sm leading-7 ${desc}`}>{description}</p>
   )}
   {list && list.length > 0 && (
-    <ul class="stars-list mt-5 text-sm text-white/55">
+    <ul class={`stars-list mt-5 text-sm ${desc}`}>
       {list.map((item) => (
         <li>{item}</li>
       ))}

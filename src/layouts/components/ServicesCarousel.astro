@@ -1,0 +1,287 @@
+---
+import ValueCard from "@/layouts/components/ValueCard.astro";
+import ImageMod from "@/layouts/components/ImageMod.astro";
+import { markdownify } from "@/lib/utils/textConverter";
+
+interface Props {
+  title?: string;
+  content?: string;
+  items: any[];
+}
+
+const { title, content, items } = Astro.props;
+if (!items?.length) return;
+
+// Card-top illustration: dedicated artwork for Software Consulting, numbered artwork for the rest
+const cardImages = items.map((item, i) =>
+  item.title === "Software Consulting"
+    ? "/images/services/softconsul.svg"
+    : `/images/services/p${(i % 5) + 1}.svg`,
+);
+---
+
+<section class="why-work-with-us relative flex min-h-screen flex-col justify-center overflow-hidden bg-[#F4F6F9] py-16 lg:py-24">
+  <div class="container">
+    <div class="mb-10 text-center lg:mb-14">
+      <p class="mb-3 text-[0.8rem] font-semibold uppercase tracking-[0.2em] text-primary">
+        Why work with us
+      </p>
+      {title && (
+        <h2
+          class="mb-6 font-secondary text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.15] tracking-tight text-[#0B1220] hasHighlight"
+          set:html={markdownify(title)}
+        />
+      )}
+      {content && (
+        <p class="mx-auto mt-5 max-w-[56rem] text-base leading-[1.6] text-[#526174]">
+          {content}
+        </p>
+      )}
+    </div>
+
+    <div data-carousel>
+      <!-- py headroom keeps the enlarged active card inside the clipping viewport -->
+      <div class="carousel-viewport overflow-hidden px-2 pt-8 pb-10" data-viewport>
+        <div class="carousel-track flex w-max gap-4 sm:gap-5 lg:gap-6" data-track>
+          {[...items, ...items, ...items].map((item, i) => (
+            <article
+              class="carousel-card relative flex w-[min(15.625rem,100%)] flex-col rounded-lg border bg-white p-4 sm:w-[min(18.125rem,100%)] sm:p-5 lg:w-[min(21.25rem,100%)] lg:p-6"
+            >
+              <ImageMod
+                src={cardImages[i % items.length]}
+                alt={`${item.title} illustration`}
+                fit="cover"
+                loading="lazy"
+                class="mb-5 h-32 w-full shrink-0 rounded-md object-cover sm:h-36 lg:h-40"
+              />
+              <ValueCard
+                variant="light"
+                title={item.title}
+                description={item.description}
+                link={item.link}
+                list={item.list}
+              />
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- Navigation sits directly below the carousel, aligned with where the cards end -->
+      <div class="mt-10 flex items-center justify-center gap-4">
+        <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous service">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <button class="carousel-arrow carousel-next" type="button" aria-label="Next service">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const carousels = document.querySelectorAll('[data-carousel]');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const HOLD_MS = 1000;      // Stay centered before auto-advancing
+      const MOVE_MS = 550;       // Transition duration between cards
+
+      const easeInOutCubic = (t) =>
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+      carousels.forEach((carousel) => {
+        const viewport = carousel.querySelector('[data-viewport]');
+        const track = carousel.querySelector('[data-track]');
+        const prevBtn = carousel.querySelector('.carousel-prev');
+        const nextBtn = carousel.querySelector('.carousel-next');
+        if (!viewport || !track) return;
+
+        const cards = Array.from(track.querySelectorAll('.carousel-card'));
+        const total = cards.length / 3;
+        if (total < 1) {
+          console.warn('ServicesCarousel: no cards');
+          return;
+        }
+
+        let step = 0;
+        let segmentWidth = 0;
+        let isHovered = false;
+        let initialized = false;
+
+        // State machine: 'hold' waits HOLD_MS, 'move' animates from startScroll to targetScroll
+        let mode = 'hold';
+        let holdElapsed = 0;
+        let moveElapsed = 0;
+        let startScroll = 0;
+        let targetScroll = 0;
+        let last = performance.now();
+
+        const measure = () => {
+          const first = cards[0].getBoundingClientRect();
+          const next = cards[1]?.getBoundingClientRect();
+          const styles = getComputedStyle(track);
+          const gap = next
+            ? Math.max(0, next.left - (first.left + first.width))
+            : parseFloat(styles.columnGap || styles.gap || '24') || 24;
+
+          step = first.width + gap;
+          segmentWidth = step * total;
+
+          if (!initialized && step > 0) {
+            viewport.scrollLeft = segmentWidth;
+            initialized = true;
+          }
+        };
+
+        const wrapScroll = () => {
+          if (!segmentWidth) return;
+          if (viewport.scrollLeft >= segmentWidth * 2) {
+            viewport.scrollLeft -= segmentWidth;
+            startScroll -= segmentWidth;
+            targetScroll -= segmentWidth;
+          } else if (viewport.scrollLeft < segmentWidth * 0.5) {
+            viewport.scrollLeft += segmentWidth;
+            startScroll += segmentWidth;
+            targetScroll += segmentWidth;
+          }
+        };
+
+        // Center card scales up (kept <= 1.05 so the padded viewport never clips it);
+        // neighbors recede for depth. The .is-center class supplies the punchy highlight.
+        const update = () => {
+          if (!step) return;
+          const v = viewport.getBoundingClientRect();
+          const cx = v.left + v.width / 2;
+          const influence = step * 1.15;
+
+          cards.forEach((c) => {
+            const r = c.getBoundingClientRect();
+            const cc = r.left + r.width / 2;
+            const d = cc - cx;
+            const inf = Math.max(0, Math.min(1, 1 - Math.abs(d) / influence));
+            const scale = 0.88 + 0.17 * inf;
+            const rotateY = (d > 0 ? -1 : 1) * 10 * (1 - inf);
+            const opacity = 0.65 + 0.35 * inf;
+            const lift = (1 - inf) * 6;
+
+            c.style.transform = `translateY(${lift}px) rotateY(${rotateY}deg) scale(${scale})`;
+            c.style.opacity = String(opacity);
+            // Only shadow/border animate; transform/opacity are driven per-frame by JS
+            c.style.transition = 'box-shadow 0.25s ease, border-color 0.25s ease';
+            c.style.zIndex = String(Math.round(inf * 100));
+            c.classList.toggle('is-center', inf > 0.92);
+          });
+        };
+
+        const centerIndex = () => {
+          const v = viewport.getBoundingClientRect();
+          const cx = v.left + v.width / 2;
+          let bestIdx = 0;
+          let bestDist = Infinity;
+
+          cards.forEach((c, idx) => {
+            const r = c.getBoundingClientRect();
+            const dist = Math.abs(r.left + r.width / 2 - cx);
+            if (dist < bestDist) {
+              bestDist = dist;
+              bestIdx = idx;
+            }
+          });
+          return bestIdx;
+        };
+
+        const goToCard = (index, instant = false) => {
+          const wrappedIdx = ((index % cards.length) + cards.length) % cards.length;
+          const card = cards[wrappedIdx];
+          const r = card.getBoundingClientRect();
+          const v = viewport.getBoundingClientRect();
+          const dest = viewport.scrollLeft + (r.left - v.left) + r.width / 2 - v.width / 2;
+
+          if (instant || reducedMotion) {
+            viewport.scrollLeft = dest;
+            wrapScroll();
+            mode = 'hold';
+            holdElapsed = 0;
+            update();
+            return;
+          }
+
+          startScroll = viewport.scrollLeft;
+          targetScroll = dest;
+          moveElapsed = 0;
+          mode = 'move';
+        };
+
+        prevBtn?.addEventListener('click', () => goToCard(centerIndex() - 1));
+        nextBtn?.addEventListener('click', () => goToCard(centerIndex() + 1));
+
+        cards.forEach((c) => {
+          c.addEventListener('mouseenter', () => {
+            isHovered = true;
+          });
+          c.addEventListener('mouseleave', () => {
+            isHovered = false;
+          });
+        });
+
+        viewport.addEventListener('scroll', () => {
+          wrapScroll();
+          update();
+        }, { passive: true });
+
+        const resizeObserver = new ResizeObserver(() => {
+          const prevScroll = viewport.scrollLeft;
+          measure();
+          if (initialized && segmentWidth) {
+            viewport.scrollLeft = prevScroll || segmentWidth;
+          }
+          update();
+        });
+        resizeObserver.observe(viewport);
+        cards.forEach((c) => resizeObserver.observe(c));
+
+        window.addEventListener('load', () => {
+          measure();
+          goToCard(centerIndex(), true);
+        }, { once: true });
+
+        measure();
+        goToCard(centerIndex(), true);
+
+        function loop(now) {
+          const dtMs = Math.min(100, now - last);
+          last = now;
+
+          if (step > 0 && !reducedMotion) {
+            if (mode === 'hold') {
+              if (!isHovered) {
+                holdElapsed += dtMs;
+                if (holdElapsed >= HOLD_MS) {
+                  holdElapsed = 0;
+                  goToCard(centerIndex() + 1);
+                }
+              }
+            } else if (mode === 'move') {
+              moveElapsed += dtMs;
+              const t = Math.min(1, moveElapsed / MOVE_MS);
+              viewport.scrollLeft = startScroll + (targetScroll - startScroll) * easeInOutCubic(t);
+              wrapScroll();
+              if (t >= 1) {
+                mode = 'hold';
+                holdElapsed = 0;
+              }
+            }
+            update();
+          }
+
+          requestAnimationFrame(loop);
+        }
+
+        requestAnimationFrame(loop);
+      });
+    })();
+  </script>
+</section>

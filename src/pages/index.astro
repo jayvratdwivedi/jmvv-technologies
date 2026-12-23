@@ -1,12 +1,12 @@
 ---
 import ImageMod from "@/layouts/components/ImageMod.astro";
 import Base from "@/layouts/Base.astro";
-import ValueCard from "@/layouts/components/ValueCard.astro";
 import ProcessCard from "@/layouts/components/ProcessCard.astro";
 import BrandsCarousel from "@/layouts/components/BrandsCarousel.astro";
 import Faq from "@/layouts/components/Faq.astro";
 import CallToAction from "@/layouts/components/CallToAction.astro";
 import VideoShowcase from "@/layouts/components/VideoShowcase.astro";
+import ServicesCarousel from "@/layouts/components/ServicesCarousel.astro";
 // import LeadGeneration from "@/layouts/components/LeadGeneration.astro";
 import { getListPage } from "@/lib/contentParser.astro";
 import { markdownify } from "@/lib/utils/textConverter";
@@ -224,39 +224,35 @@ const homepageData: Homepage = homepage.data;
     homepageData.main_features.enable && (
       <section class="home-white-band pt-10! xl:pt-12! pb-16 xl:pb-19">
         <div class="container">
-          <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 md:p-10 xl:p-14">
-            <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-              <div>
-                <p class="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-                  What we do
-                </p>
-                <h2
-                  class="text-h3-sm lg:text-h2 font-secondary font-semibold tracking-tight text-[#0B1220]"
-                  set:html={markdownify(homepageData.main_features.title)}
-                />
-                <p class="mt-5 text-base leading-relaxed text-slate-600 lg:mr-14">
-                  {homepageData.main_features.content}
-                </p>
-              </div>
+          <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 items-start">
+            <div>
+              <p class="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+                What we do
+              </p>
+              <h2
+                class="text-h3-sm lg:text-h2 font-secondary font-semibold tracking-tight text-[#0B1220]"
+                set:html={markdownify(homepageData.main_features.title)}
+              />
+              <p class="mt-5 text-base leading-relaxed text-slate-600 lg:mr-14">
+                {homepageData.main_features.content}
+              </p>
+            </div>
 
-              <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
-                <div class="grid sm:grid-cols-2">
-                  {homepageData.main_features.items.map((item: string, index: number) => (
-                    <div
-                      class={`flex items-start gap-4 border-b border-slate-200 px-6 py-6 sm:odd:border-r ${
-                        index >= 4 ? "border-b-0" : ""
-                      }`}
-                    >
-                      <span class="mt-1 shrink-0 text-xs font-semibold tracking-widest text-primary">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <p class="text-base font-medium leading-snug text-slate-800">
-                        {item}
-                      </p>
-                    </div>
-                  ))}
+            <div class="grid sm:grid-cols-2 gap-6">
+              {homepageData.main_features.items.map((item: string, index: number) => (
+                <div
+                  class={`flex items-start gap-4 border-b border-slate-200 px-6 py-6 sm:odd:border-r ${
+                    index >= 4 ? "border-b-0" : ""
+                  }`}
+                >
+                  <span class="mt-1 shrink-0 text-xs font-semibold tracking-widest text-primary">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <p class="text-base font-medium leading-snug text-slate-800">
+                    {item}
+                  </p>
                 </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
@@ -264,48 +260,16 @@ const homepageData: Homepage = homepage.data;
     )
   }
 
-  <!-- Value Proposition -->
-  
-{
-  homepageData.value_props.enable && (
-    <section class="section relative isolate">
-      <div class="container">
-        <div class="section-intro">
-          <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-            Why work with us
-          </p>
-          <h2
-            class="title hasHighlight"
-            set:html={markdownify(homepageData.value_props.title)}
-          />
-          <p class="subtitle">
-            {homepageData.value_props.content}
-          </p>
-        </div>
-
-        <div class="section-content">
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 border-t border-white/10 liquid-glass-panel">
-            {homepageData.value_props.items.map((item: any, index: number) => (
-              <div class="border-b border-white/10 p-6 lg:p-8 md:border-r md:max-lg:even:border-r-0 lg:nth-[3n]:border-r-0 md:max-lg:odd:pl-0 liquid-glass-cell transition-colors hover:bg-white/[0.02]">
-                <span class="mb-8 block text-xs tracking-widest text-primary/80">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <ValueCard
-                  logo={item.logo}
-                  title={item.title}
-                  description={item.description}
-                  link={item.link}
-                  list={item.list}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
+  <!-- Why work with us -->
+  {
+    homepageData.value_props.enable && (
+      <ServicesCarousel
+        title={homepageData.value_props.title}
+        content={homepageData.value_props.content}
+        items={homepageData.value_props.items}
+      />
+    )
+  }
 
   <!-- Testimonial Quote -->
  
