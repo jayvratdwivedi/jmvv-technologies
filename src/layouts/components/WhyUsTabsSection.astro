@@ -1,0 +1,80 @@
+---
+import ServicesCarousel from "@/layouts/components/WhyUsTabs.tsx";
+import { getListPage } from "@/lib/contentParser.astro";
+import { markdownify } from "@/lib/utils/textConverter";
+import type { Homepage, WhyUsSection } from "@/types";
+
+const homepageData: Homepage = (await getListPage("homepage", "-index")).data;
+const whyUsData: WhyUsSection = (await getListPage("whyUsSection", "why-us")).data;
+if (!homepageData.value_props.enable) return;
+
+const { title, content, items } = homepageData.value_props;
+
+// Card artwork mirrors the carousel it replaces: a dedicated illustration for
+// Software Consulting, numbered artwork for the remaining services.
+const serviceCards = items.map((item, i) => ({
+  title: item.title,
+  description: item.description,
+  link: item.link,
+  list: item.list,
+  image:
+    item.title === "Software Consulting"
+      ? "/images/services/softconsul.svg"
+      : `/images/services/p${(i % 5) + 1}.svg`,
+}));
+---
+
+<!-- Services: center-focused carousel -->
+<section class="why-work-with-us bg-[#F4F6F9] py-16 lg:py-24">
+  <div class="container">
+    <div class="mb-10 text-center lg:mb-14">
+      <p class="mb-3 text-[0.8rem] font-semibold uppercase tracking-[0.2em] text-primary">
+        Why work with us
+      </p>
+      {title && (
+        <h2
+          class="mb-6 font-secondary text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.15] tracking-tight text-[#0B1220] [&_strong]:text-primary"
+          set:html={markdownify(title)}
+        />
+      )}
+      {content && (
+        <p class="mx-auto mt-5 max-w-[56rem] text-base leading-[1.6] text-[#526174]">
+          {content}
+        </p>
+      )}
+    </div>
+
+    <ServicesCarousel client:visible services={serviceCards} />
+  </div>
+</section>
+
+<!-- Why Us: its own section, same light band -->
+<section class="bg-[#F4F6F9] pb-16 lg:pb-24">
+  <div class="container">
+    <div class="mb-10 text-center lg:mb-14">
+      <p class="mb-3 text-[0.8rem] font-semibold uppercase tracking-[0.2em] text-primary">
+        Why choose us
+      </p>
+      <h2
+        class="mb-6 font-secondary text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.15] tracking-tight text-[#0B1220] [&_strong]:text-primary"
+        set:html={markdownify(whyUsData.title)}
+      />
+      <p class="mx-auto mt-5 max-w-[56rem] text-base leading-[1.6] text-[#526174]">
+        {whyUsData.subtitle}
+      </p>
+    </div>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {whyUsData.items.map((item) => (
+        <article class="flex flex-col rounded-lg border border-[#DCE3EB] bg-white p-5 sm:p-6 transition-shadow duration-300 hover:shadow-[0_8px_24px_-12px_rgba(23,43,69,0.18)]">
+          <span class="mb-6 block text-xs font-semibold tracking-widest text-primary">
+            {item.number}
+          </span>
+          <h3 class="font-secondary text-xl font-semibold tracking-tight text-slate-800">
+            {item.title}
+          </h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
